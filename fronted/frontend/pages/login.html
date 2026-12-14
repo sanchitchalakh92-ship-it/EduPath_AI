@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — EduPath AI</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to sign in form</a>
+  <main id="main-content" class="auth-layout">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-header">
+        <a href="../index.html" class="brand">
+          <span class="brand-mark">EP</span>
+          <span>EduPath AI</span>
+        </a>
+        <button type="button" id="auth-theme-btn" class="icon-btn" aria-label="Toggle light or dark theme"></button>
+      </div>
+
+      <h1 id="login-heading">Welcome back</h1>
+      <p class="text-sm text-muted">Sign in with your institutional credentials to continue.</p>
+
+      <div id="auth-banner" class="callout callout-warning hidden mb-4" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-role">Role</label>
+          <select id="login-role" name="role" class="form-control">
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input id="login-email" name="email" type="email" class="form-control" autocomplete="email" placeholder="student@edupath.edu" required />
+          <div id="login-email-err" class="form-error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="input-with-action">
+            <input id="login-password" name="password" type="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" id="toggle-password-btn" class="input-action-btn" aria-label="Show password" aria-pressed="false"></button>
+          </div>
+          <div id="login-password-err" class="form-error" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+
+      <div id="demo-quick-login" class="mt-6" style="padding-top:1rem;border-top:1px solid var(--border-subtle);">
+        <p class="text-xs text-muted" style="margin-bottom:0.5rem;">Hackathon Quick Demo Sign-In (Mock Mode):</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <button type="button" class="btn btn-secondary btn-sm demo-role-btn" data-role="student" data-email="student@edupath.edu">Demo Student</button>
+          <button type="button" class="btn btn-secondary btn-sm demo-role-btn" data-role="faculty" data-email="faculty@edupath.edu">Demo Faculty</button>
+          <button type="button" class="btn btn-secondary btn-sm demo-role-btn" data-role="admin" data-email="admin@edupath.edu">Demo Admin</button>
+        </div>
+      </div>
+
+      <p class="text-sm text-muted mt-4" style="text-align:center;">
+        New student? <a href="register.html">Create a student account</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initTheme, toggleTheme } from "../js/theme.js";
+    import { login, redirectToRoleHome } from "../js/auth.js";
+    import { isMockModeEnabled } from "../js/config.js";
+    import { isValidEmail, validateRequired } from "../js/validators.js";
+    import { clearNode, icon, showToast } from "../js/utils.js";
+
+    initTheme();
+
+    const themeBtn = document.getElementById("auth-theme-btn");
+    const syncThemeIcon = () => {
+      clearNode(themeBtn);
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.appendChild(icon(isDark ? "sun" : "moon", 18));
+    };
+    syncThemeIcon();
+    themeBtn.addEventListener("click", () => {
+      toggleTheme();
+      syncThemeIcon();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get("reason");
+    const banner = document.getElementById("auth-banner");
+    if (reason === "expired") {
+      banner.textContent = "Your session expired for security. Please sign in again.";
+      banner.classList.remove("hidden");
+    }
+
+    if (!isMockModeEnabled()) {
+      document.getElementById("demo-quick-login").classList.add("hidden");
+    }
+
+    const pwInput = document.getElementById("login-password");
+    const pwToggle = document.getElementById("toggle-password-btn");
+    pwToggle.appendChild(icon("eye", 16));
+    pwToggle.addEventListener("click", () => {
+      const showing = pwInput.type === "text";
+      pwInput.type = showing ? "password" : "text";
+      pwToggle.setAttribute("aria-pressed", String(!showing));
+      pwToggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    });
+
+    const emailInput = document.getElementById("login-email");
+    const roleSelect = document.getElementById("login-role");
+    const emailErr = document.getElementById("login-email-err");
+    const pwErr = document.getElementById("login-password-err");
+    const submitBtn = document.getElementById("login-submit-btn");
+
+    async function performLogin(email, password, role) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+      try {
+        const session = await login({ email, password, role });
+        showToast(`Signed in as ${session.user.name}`, "success");
+        redirectToRoleHome(session.user.role);
+      } catch (err) {
+        banner.textContent = err.message || "Unable to sign in. Please verify your credentials.";
+        banner.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      emailErr.textContent = "";
+      pwErr.textContent = "";
+      banner.classList.add("hidden");
+
+      const email = emailInput.value.trim();
+      const password = pwInput.value;
+      const role = roleSelect.value;
+
+      let valid = true;
+      if (!isValidEmail(email)) {
+        emailErr.textContent = "Please enter a valid email address.";
+        emailInput.classList.add("is-invalid");
+        valid = false;
+      } else {
+        emailInput.classList.remove("is-invalid");
+      }
+
+      const pwMsg = validateRequired(password, "Password");
+      if (pwMsg) {
+        pwErr.textContent = pwMsg;
+        pwInput.classList.add("is-invalid");
+        valid = false;
+      } else {
+        pwInput.classList.remove("is-invalid");
+      }
+
+      if (!valid) return;
+      await performLogin(email, password, role);
+    });
+
+    document.querySelectorAll(".demo-role-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const role = btn.dataset.role;
+        const email = btn.dataset.email;
+        roleSelect.value = role;
+        emailInput.value = email;
+        pwInput.value = "DemoPass2026!";
+        performLogin(email, "DemoPass2026!", role);
+      });
+    });
+  </script>
+</body>
+</html>

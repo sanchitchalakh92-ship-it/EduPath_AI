@@ -1,0 +1,108 @@
+{
+  "documents": [
+    {
+      "document_id": "ADM_DOC_001",
+      "title": "Undergraduate Engineering Admissions Brochure 2026-27",
+      "source_ref": "https://admissions.edupath-demo.edu/brochure-2026.pdf",
+      "section": "Programs & Seat Intake",
+      "version": "2026.1",
+      "publication_date": "2026-01-15",
+      "verification_status": "verified",
+      "program": "B.Tech CSE",
+      "tags": ["courses", "programs", "btech", "cse", "ai", "duration", "intake"],
+      "content": "EduPath Institute of Technology offers 4-year full-time undergraduate programs including B.Tech in Computer Science and Engineering (CSE, 180 seats), B.Tech in Artificial Intelligence & Data Science (AI&DS, 120 seats), and 3-year B.Sc in Data Science (60 seats). All B.Tech programs follow an 8-semester credit-based curriculum with mandatory industry internships in Semester 7 or 8."
+    },
+    {
+      "document_id": "ADM_DOC_002",
+      "title": "Verified Eligibility Policy — Undergraduate & Postgraduate Programs",
+      "source_ref": "https://admissions.edupath-demo.edu/policy/eligibility-2026",
+      "section": "Minimum Academic Eligibility",
+      "version": "2026.2",
+      "publication_date": "2026-02-01",
+      "verification_status": "verified",
+      "program": "All",
+      "tags": ["eligibility", "marks", "subjects", "qualification", "cutoff", "pcm", "btech", "mca", "bca"],
+      "content": "For B.Tech CSE and B.Tech AI & Data Science: candidates must have passed 10+2 (or equivalent) with Physics, Chemistry, and Mathematics (PCM) and secured at least 60% aggregate marks (55% for eligible reserved categories) along with a valid JEE Main or State CET score. For BCA and B.Sc Data Science: 10+2 in any stream with Mathematics or Statistics and at least 50% aggregate marks. For MCA: a recognized Bachelor's degree (B.Sc/BCA/B.Tech) with Mathematics at 10+2 or graduation level and at least 55% aggregate marks."
+    },
+    {
+      "document_id": "ADM_DOC_003",
+      "title": "Tuition Fee & Refund Schedule 2026-27",
+      "source_ref": "https://admissions.edupath-demo.edu/fees-2026",
+      "section": "Annual Program Fees",
+      "version": "2026.1",
+      "publication_date": "2026-01-20",
+      "verification_status": "verified",
+      "program": "All",
+      "tags": ["fees", "tuition", "hostel", "payment", "refund", "cost"],
+      "content": "Annual tuition fees for the 2026-27 academic cycle are INR 1,45,000 per year for B.Tech CSE and B.Tech AI & Data Science, INR 85,000 per year for B.Sc Data Science and BCA, and INR 1,10,000 per year for MCA. A one-time refundable caution deposit of INR 10,000 applies at enrollment. Hostel and mess charges are separate and optional at INR 78,000 per academic year."
+    },
+    {
+      "document_id": "ADM_DOC_004",
+      "title": "Admission Procedure, Deadlines & Required Documents",
+      "source_ref": "https://admissions.edupath-demo.edu/procedure-2026",
+      "section": "Application Steps & Document Checklist",
+      "version": "2026.1",
+      "publication_date": "2026-02-10",
+      "verification_status": "verified",
+      "program": "All",
+      "tags": ["procedure", "apply", "documents", "deadline", "dates", "counseling"],
+      "content": "Admissions follow a four-step process: (1) Online application portal registration, (2) Document upload and entrance score submission, (3) Merit list verification and counseling seat allotment, and (4) Fee confirmation within 7 days of allotment. Round 1 application deadline is May 31, 2026, and Round 2 closes July 10, 2026. Required documents include 10th and 12th mark sheets, Transfer Certificate, Entrance Exam scorecard, government photo ID, and two passport-size photographs (plus category/income certificate if claiming fee waiver or relaxation)."
+    },
+    {
+      "document_id": "ADM_DOC_005",
+      "title": "Merit & Need-Based Scholarship Guidelines",
+      "source_ref": "https://admissions.edupath-demo.edu/scholarships-2026",
+      "section": "Tuition Fee Waivers",
+      "version": "2026.1",
+      "publication_date": "2026-01-25",
+      "verification_status": "verified",
+      "program": "All",
+      "tags": ["scholarship", "waiver", "financial aid", "merit", "need-based"],
+      "content": "Merit scholarships provide up to 50% tuition waiver in Year 1 for applicants scoring 90% or above in 10+2 PCM or ranking in the top 5% of the qualifying entrance exam. Continuation in subsequent years requires maintaining a minimum 8.0 CGPA and 80% attendance. Need-based financial assistance up to 40% tuition waiver is evaluated separately by the Financial Aid Committee upon submission of verified family income documentation."
+    }
+  ],
+  "eligibility_rules": {
+    "B.Tech CSE": {
+      "source_document_id": "ADM_DOC_002",
+      "accepted_qualifications": ["10+2", "12th", "hsc", "higher secondary", "diploma"],
+      "required_subjects": ["physics", "chemistry", "mathematics"],
+      "min_marks_percentage": 60.0,
+      "relaxed_min_marks_percentage": 55.0,
+      "requires_entrance_score": true,
+      "min_entrance_score": 40.0
+    },
+    "B.Tech AI & Data Science": {
+      "source_document_id": "ADM_DOC_002",
+      "accepted_qualifications": ["10+2", "12th", "hsc", "higher secondary", "diploma"],
+      "required_subjects": ["physics", "chemistry", "mathematics"],
+      "min_marks_percentage": 60.0,
+      "relaxed_min_marks_percentage": 55.0,
+      "requires_entrance_score": true,
+      "min_entrance_score": 40.0
+    },
+    "BCA": {
+      "source_document_id": "ADM_DOC_002",
+      "accepted_qualifications": ["10+2", "12th", "hsc", "higher secondary"],
+      "required_subjects_any_of": ["mathematics", "statistics", "computer science"],
+      "min_marks_percentage": 50.0,
+      "relaxed_min_marks_percentage": 45.0,
+      "requires_entrance_score": false
+    },
+    "B.Sc Data Science": {
+      "source_document_id": "ADM_DOC_002",
+      "accepted_qualifications": ["10+2", "12th", "hsc", "higher secondary"],
+      "required_subjects_any_of": ["mathematics", "statistics"],
+      "min_marks_percentage": 50.0,
+      "relaxed_min_marks_percentage": 45.0,
+      "requires_entrance_score": false
+    },
+    "MCA": {
+      "source_document_id": "ADM_DOC_002",
+      "accepted_qualifications": ["bachelor", "b.tech", "b.sc", "bca", "graduation", "undergraduate"],
+      "required_subjects_any_of": ["mathematics", "statistics"],
+      "min_marks_percentage": 55.0,
+      "relaxed_min_marks_percentage": 50.0,
+      "requires_entrance_score": false
+    }
+  }
+}

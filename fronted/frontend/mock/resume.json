@@ -1,0 +1,58 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "targetRole": "Junior Backend Developer",
+    "availableRoles": [
+      "Junior Backend Developer",
+      "Data Analyst",
+      "Full-Stack Web Developer",
+      "Machine Learning Intern"
+    ],
+    "extractedText": "AARAV SHARMA | B.Tech CSE (2023–2027)\nSkills: Python, Flask, SQL, PostgreSQL, HTML, CSS, JavaScript, Git, Docker Basics\nProjects:\n- Campus Library API: Built REST endpoints in Flask with SQLite and unit tests.\n- Student Attendance Tracker: Designed normalized SQL schema and CSV export utility.\nExperience: Software Engineering Club Peer Mentor (2025–Present).",
+    "qualityScore": 78,
+    "atsSubScores": [
+      { "label": "Keyword & Skill Alignment", "score": 82 },
+      { "label": "Quantified Impact & Metrics", "score": 64 },
+      { "label": "ATS Formatting & Structure", "score": 88 },
+      { "label": "Section Completeness", "score": 79 }
+    ],
+    "matchedSkills": ["Python", "Flask", "SQL", "PostgreSQL", "Git", "REST APIs", "JavaScript"],
+    "missingSkills": ["Pytest / Automated Testing", "Redis Caching", "CI/CD Pipelines", "API Rate Limiting"],
+    "skillVerification": [
+      { "skill": "Python", "status": "Verified", "evidence": "2 coursework projects + GitHub repo activity" },
+      { "skill": "Flask", "status": "Verified", "evidence": "Campus Library API project" },
+      { "skill": "SQL", "status": "Verified", "evidence": "CS301 Database Systems (89%)" },
+      { "skill": "Docker Basics", "status": "Claimed", "evidence": "Listed in summary; add a containerized project to verify" }
+    ],
+    "suggestions": [
+      "Add measurable outcomes to your Campus Library API bullet (e.g., 'Reduced query latency by 35% using indexed joins').",
+      "Include an explicit Testing section mentioning pytest or Postman API test suites.",
+      "Demonstrate Docker usage with a Dockerfile or compose setup in one project."
+    ],
+    "rolePresets": {
+      "Data Analyst": {
+        "qualityScore": 74,
+        "matchedSkills": ["Python", "SQL", "PostgreSQL", "Data Cleaning"],
+        "missingSkills": ["Tableau / Power BI", "A/B Testing", "Pandas Optimization", "Statistical Hypothesis Testing"],
+        "suggestions": [
+          "Highlight statistical coursework (Probability & Statistics) and dashboard visualizations.",
+          "Add a portfolio project analyzing a public dataset with clear KPI findings."
+        ]
+      },
+      "Machine Learning Intern": {
+        "qualityScore": 67,
+        "matchedSkills": ["Python", "SQL", "Git"],
+        "missingSkills": ["Scikit-Learn", "Feature Engineering", "Model Evaluation Metrics", "PyTorch"],
+        "suggestions": [
+          "Showcase an end-to-end ML notebook with train/validation splits and baseline comparisons.",
+          "Explain model evaluation choices (F1, ROC-AUC) rather than accuracy alone."
+        ]
+      }
+    }
+  },
+  "confidence": 0.82,
+  "warnings": [],
+  "error": null
+}

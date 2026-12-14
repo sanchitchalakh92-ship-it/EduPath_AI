@@ -1,0 +1,26 @@
+{
+  "model_name": "random_forest",
+  "model_version": "1.0.0",
+  "is_synthetic_evaluation": true,
+  "test_samples": 240,
+  "threshold": 0.319,
+  "accuracy": 0.7583,
+  "precision": 0.5783,
+  "recall": 0.6761,
+  "at_risk_recall": 0.6761,
+  "f1_score": 0.6234,
+  "roc_auc": 0.8167,
+  "brier_score": 0.1585,
+  "confusion_matrix": [
+    [
+      134,
+      35
+    ],
+    [
+      23,
+      48
+    ]
+  ],
+  "batch_latency_ms": 165.413,
+  "single_prediction_median_ms": 128.482
+}

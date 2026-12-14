@@ -1,0 +1,50 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "activePrompt": {
+      "questionId": "INT-BE-104",
+      "role": "Junior Backend Developer",
+      "topic": "REST API Security & Pagination",
+      "question": "How would you design pagination and role-based authorization for a student records REST endpoint so it remains fast and secure?"
+    },
+    "sampleEvaluation": {
+      "overallScore": 82,
+      "rubricScores": {
+        "clarity": 85,
+        "structure": 80,
+        "technicalAccuracy": 81
+      },
+      "feedback": "Strong breakdown of server-side authorization checks and offset/cursor pagination. Mentioning parameterized SQL queries and rate limiting would make your answer senior-ready.",
+      "followUpQuestion": "When would you choose keyset (cursor) pagination over LIMIT/OFFSET?",
+      "modelAnswerOutline": [
+        "1. Authenticate via verified session/JWT on the server and enforce role-based access control before querying.",
+        "2. Validate page size bounds (e.g., max 50 records) and use keyset/cursor pagination for large tables.",
+        "3. Project only needed columns, use parameterized queries to prevent SQL injection, and return consistent pagination metadata."
+      ],
+      "improvements": [
+        "Quantify why OFFSET slows down on deep pages (scans discarded rows).",
+        "Explicitly distinguish 401 Unauthenticated vs 403 Forbidden."
+      ]
+    },
+    "improvementTrend": {
+      "labels": ["Session 1", "Session 2", "Session 3", "Session 4"],
+      "scores": [64, 71, 77, 81]
+    },
+    "history": [
+      { "date": "2026-12-10", "role": "Junior Backend Developer", "topic": "SQL Joins & Indexing", "score": 81 },
+      { "date": "2026-12-03", "role": "Junior Backend Developer", "topic": "HTTP Status Codes & Auth", "score": 77 },
+      { "date": "2026-11-26", "role": "Data Analyst", "topic": "Handling Missing Dataset Values", "score": 71 }
+    ],
+    "sessionSummary": {
+      "totalSessions": 4,
+      "averageScore": 73,
+      "topStrength": "Clear step-by-step explanation style",
+      "nextFocus": "Edge-case & scalability trade-offs"
+    }
+  },
+  "confidence": 0.83,
+  "warnings": [],
+  "error": null
+}

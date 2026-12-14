@@ -1,0 +1,46 @@
+{
+  "_mock_notice": "Synthetic mock output for frontend development.",
+  "grounded_example": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "answer": "Based on verified institutional records (ADM_DOC_003): Annual tuition fees for the 2026-27 academic cycle are INR 1,45,000 per year for B.Tech CSE and B.Tech AI & Data Science, INR 85,000 per year for B.Sc Data Science and BCA, and INR 1,10,000 per year for MCA.",
+      "citations": [
+        {
+          "document_id": "ADM_DOC_003",
+          "title": "Tuition Fee & Refund Schedule 2026-27",
+          "source_ref": "https://admissions.edupath-demo.edu/fees-2026",
+          "section": "Annual Program Fees",
+          "excerpt": "Annual tuition fees for the 2026-27 academic cycle are INR 1,45,000 per year for B.Tech CSE and B.Tech AI & Data Science, INR 85,000 per year for B.Sc Data Science and BCA, and INR 1,10,000 per year for MCA.",
+          "version": "2026.1",
+          "verification_status": "verified",
+          "relevance_score": 0.71
+        }
+      ],
+      "grounded": true,
+      "confidence": 0.8695,
+      "language": "en",
+      "advisory_disclaimer": "Admission guidance is strictly grounded in verified institutional documents. Final admission offers and fee waivers are subject to official verification by the Admissions Office."
+    },
+    "confidence": 0.8695,
+    "warnings": [],
+    "error": null
+  },
+  "ungrounded_example": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "answer": "I don't have that information in my verified knowledge base. Please contact the admissions office.",
+      "citations": [],
+      "grounded": false,
+      "confidence": 0.0,
+      "language": "en",
+      "advisory_disclaimer": "Admission guidance is strictly grounded in verified institutional documents. Final admission offers and fee waivers are subject to official verification by the Admissions Office."
+    },
+    "confidence": 0.0,
+    "warnings": ["No verified institutional document matched the query above relevance threshold."],
+    "error": null
+  }
+}

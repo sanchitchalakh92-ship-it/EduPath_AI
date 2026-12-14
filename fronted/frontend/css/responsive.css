@@ -1,0 +1,78 @@
+/* ==========================================================================
+   EduPath AI — Responsive Breakpoints (360px, 768px, 1024px, 1440px)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-2-1,
+  .grid-1-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
+  }
+
+  .floating-assistant-btn,
+  .floating-assistant-drawer {
+    left: var(--space-4);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    padding: 0 var(--space-4);
+  }
+
+  .page-container {
+    padding: var(--space-4);
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .notif-panel {
+    width: calc(100vw - 2rem);
+    right: -48px;
+  }
+
+  .toast-container {
+    left: var(--space-4);
+    right: var(--space-4);
+    max-width: none;
+  }
+
+  .auth-card {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-role-label {
+    display: none;
+  }
+}

@@ -1,0 +1,24 @@
+/* Career Recommendations & Readiness Styles */
+.career-role-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stretch-card {
+  border: 1px solid var(--color-secondary);
+  background: linear-gradient(180deg, var(--color-secondary-soft), var(--bg-surface) 55%);
+}
+
+.readiness-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.readiness-pillar {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}

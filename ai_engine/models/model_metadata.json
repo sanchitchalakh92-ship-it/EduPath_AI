@@ -1,0 +1,26 @@
+{
+  "model_version": "1.0.0",
+  "selected_model": "random_forest",
+  "artifact_path": "risk_model_v1.0.0.joblib",
+  "feature_columns": [
+    "attendance_percentage",
+    "internal_marks_avg",
+    "assignment_completion",
+    "study_hours_per_week",
+    "previous_performance"
+  ],
+  "protected_attributes_excluded": true,
+  "dataset": {
+    "path": "student_performance.csv",
+    "is_synthetic": true,
+    "total_records": 1200,
+    "train_records": 816,
+    "validation_records": 144,
+    "test_records": 240,
+    "at_risk_prevalence": 0.2958
+  },
+  "selection_criteria": "Weighted composite of at_risk_recall (40%), roc_auc (35%), and f1_score (25%); accuracy is never used alone due to class imbalance.",
+  "calibration": "Sigmoid probability calibration via 5-fold CalibratedClassifierCV on training fold only.",
+  "smote_fold_experiment_mean_recall": 0.7843,
+  "created_at_utc": "2026-12-13T05:44:37.930850+00:00"
+}

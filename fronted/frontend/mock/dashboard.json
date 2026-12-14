@@ -1,0 +1,65 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "studentName": "Aarav Sharma",
+    "semester": "Semester 6 • B.Tech CSE",
+    "summaryCards": {
+      "academicRisk": {
+        "score": 28,
+        "category": "Low",
+        "summary": "On track across core subjects; keep lab attendance steady.",
+        "confidence": 0.86
+      },
+      "careerReadiness": {
+        "score": 76,
+        "delta": "+6 pts this month",
+        "summary": "Strong Python & SQL base; system design practice will boost readiness."
+      },
+      "nextLearningTask": {
+        "title": "Build REST API Pagination & Auth Guard",
+        "weekLabel": "Week 3 • Backend Engineering",
+        "estimatedMinutes": 45,
+        "link": "learning-path.html"
+      },
+      "recentInterviewScore": {
+        "score": 81,
+        "role": "Junior Backend Engineer",
+        "date": "2026-12-10",
+        "summary": "Clear explanations; add time-complexity trade-offs."
+      }
+    },
+    "academicOverview": {
+      "labels": ["Aug", "Sep", "Oct", "Nov", "Dec"],
+      "marksPct": [74, 77, 79, 82, 84],
+      "attendancePct": [88, 86, 82, 84, 86],
+      "strengths": ["Database Management Systems (89%)", "Operating Systems Lab (91%)"],
+      "focusAreas": ["Probability & Statistics quiz consistency"]
+    },
+    "careerSnapshot": [
+      { "role": "Junior Backend Developer", "matchPct": 84, "gapCount": 2 },
+      { "role": "Data Analyst", "matchPct": 78, "gapCount": 3 },
+      { "role": "ML Engineer (Stretch)", "matchPct": 64, "gapCount": 4 }
+    ],
+    "learningProgress": {
+      "completedTasks": 9,
+      "totalTasks": 14,
+      "overallPct": 64,
+      "streakWeeks": 4
+    },
+    "deadlines": [
+      { "title": "CS304 Mini-Project Milestone 2", "dueDate": "2026-12-16", "course": "Software Engineering" },
+      { "title": "Weekly Mock Interview Check-in", "dueDate": "2026-12-18", "course": "Career Prep" },
+      { "title": "Probability Assignment 4", "dueDate": "2026-12-20", "course": "Mathematics III" }
+    ],
+    "nextActions": [
+      { "title": "Complete Week 3 REST API lab", "impact": "Keeps 4-week streak active", "href": "learning-path.html" },
+      { "title": "Try the What-If Risk Simulator", "impact": "Explore study-hour impact", "href": "performance.html" },
+      { "title": "Update Resume with Flask project metrics", "impact": "Improve ATS score +8 pts", "href": "resume-analyzer.html" }
+    ]
+  },
+  "confidence": 0.86,
+  "warnings": [],
+  "error": null
+}

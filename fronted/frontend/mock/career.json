@@ -1,0 +1,52 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "readinessScore": 76,
+    "readinessBreakdown": {
+      "academicPerformance": 84,
+      "technicalAndSoftSkills": 74,
+      "resumeQuality": 78,
+      "interviewPerformance": 70
+    },
+    "readinessTrend": {
+      "labels": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "scores": [58, 62, 66, 70, 73, 76]
+    },
+    "skillGapMatrix": {
+      "labels": ["Python / Backend", "SQL & Databases", "Testing & CI", "System Design", "Communication", "Cloud / Docker"],
+      "current": [85, 86, 58, 52, 78, 48],
+      "target": [85, 85, 80, 75, 85, 70]
+    },
+    "recommendations": [
+      {
+        "role": "Junior Backend Developer",
+        "matchPct": 84,
+        "whyThisRole": "Matches your 89% score in Database Systems, Flask API project experience, and strong problem-solving consistency.",
+        "requiredSkills": ["Python", "Flask / FastAPI", "PostgreSQL", "Pytest", "REST Design", "Docker"],
+        "existingSkills": ["Python", "Flask", "PostgreSQL", "REST Design"],
+        "suggestedToLearn": ["Pytest", "Docker"]
+      },
+      {
+        "role": "Data & Analytics Engineer",
+        "matchPct": 78,
+        "whyThisRole": "Builds on your SQL schema design strengths and Python scripting while offering clear growth via statistics coursework.",
+        "requiredSkills": ["SQL", "Python", "Data Modeling", "Pandas", "BI Visualization"],
+        "existingSkills": ["SQL", "Python", "Data Modeling"],
+        "suggestedToLearn": ["Pandas", "BI Visualization"]
+      }
+    ],
+    "stretchRecommendation": {
+      "role": "Applied AI Systems Engineer (Stretch Goal)",
+      "matchPct": 64,
+      "whyThisRole": "An ambitious next-step track combining your backend engineering base with ML deployment and LLM evaluation.",
+      "requiredSkills": ["Python", "FastAPI", "Scikit-Learn", "Vector Databases", "Model Monitoring", "Docker"],
+      "existingSkills": ["Python", "REST APIs"],
+      "suggestedToLearn": ["Scikit-Learn", "Model Monitoring", "Docker"]
+    }
+  },
+  "confidence": 0.85,
+  "warnings": [],
+  "error": null
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "question_id": "TECH_PY_BEG_01",
+    "category": "technical",
+    "difficulty": "beginner",
+    "focus_skill": "Python",
+    "roles": ["Python Developer", "Data Analyst", "Data Scientist", "Machine Learning Engineer", "AI Engineer", "Backend Developer", "Full Stack Developer"],
+    "question": "Explain the difference between a Python list and a tuple, and describe when you would choose one over the other.",
+    "expected_concepts": ["mutable", "immutable", "list", "tuple", "performance", "dictionary key", "hashable"],
+    "model_answer_outline": [
+      "Lists are mutable (can add, remove, modify elements) and defined with square brackets.",
+      "Tuples are immutable once created and defined with parentheses.",
+      "Use tuples for fixed collections or hashable dictionary keys, and lists when sequence size or contents change."
+    ],
+    "follow_up_question": "How does immutability affect using a tuple as a dictionary key if the tuple itself contains a list?"
+  },
+  {
+    "question_id": "TECH_SQL_BEG_01",
+    "category": "technical",
+    "difficulty": "beginner",
+    "focus_skill": "SQL",
+    "roles": ["Data Analyst", "Data Scientist", "Backend Developer", "Database Administrator", "Data Engineer", "Business Analyst"],
+    "question": "What is the difference between INNER JOIN and LEFT JOIN in SQL? Give a brief student-course example.",
+    "expected_concepts": ["inner join", "left join", "matching", "null", "all rows", "left table"],
+    "model_answer_outline": [
+      "INNER JOIN returns only rows with matching keys in both tables.",
+      "LEFT JOIN returns all rows from the left table and matched rows from the right table, filling unmatched right columns with NULL.",
+      "Example: listing all students even if they have not enrolled in any course yet."
+    ],
+    "follow_up_question": "How would you find students who have zero rows in the enrollments table using a LEFT JOIN?"
+  },
+  {
+    "question_id": "TECH_ML_INT_01",
+    "category": "technical",
+    "difficulty": "intermediate",
+    "focus_skill": "Machine Learning",
+    "roles": ["Data Scientist", "Machine Learning Engineer", "AI Engineer", "Data Analyst"],
+    "question": "Why can accuracy be misleading on an imbalanced dataset such as predicting at-risk students, and which metrics should you inspect instead?",
+    "expected_concepts": ["imbalance", "precision", "recall", "f1", "roc-auc", "false negative", "minority class"],
+    "model_answer_outline": [
+      "A model predicting the majority class everywhere achieves high accuracy while missing all at-risk students.",
+      "Inspect minority-class recall, precision, F1-score, confusion matrix, and ROC-AUC or PR-AUC.",
+      "For early-warning interventions, high at-risk recall is critical while keeping false alarms manageable."
+    ],
+    "follow_up_question": "How do you prevent data leakage when applying SMOTE or scaling during cross-validation?"
+  },
+  {
+    "question_id": "TECH_API_INT_01",
+    "category": "technical",
+    "difficulty": "intermediate",
+    "focus_skill": "REST APIs",
+    "roles": ["Backend Developer", "Full Stack Developer", "Python Developer", "Java Developer", "AI Engineer"],
+    "question": "How do you design an idempotent REST API endpoint, and which HTTP status codes should be returned for validation errors versus server failures?",
+    "expected_concepts": ["idempotent", "put", "delete", "get", "post", "400", "422", "500", "validation"],
+    "model_answer_outline": [
+      "GET, PUT, and DELETE are idempotent because repeated identical requests yield the same server state.",
+      "Return 400 Bad Request or 422 Unprocessable Entity for client validation errors with structured error details.",
+      "Return 500 Internal Server Error for unexpected backend faults without leaking stack traces."
+    ],
+    "follow_up_question": "How would you handle timeout and retry logic when your REST service calls an external LLM API?"
+  },
+  {
+    "question_id": "TECH_LLM_ADV_01",
+    "category": "technical",
+    "difficulty": "advanced",
+    "focus_skill": "LLMs",
+    "roles": ["AI Engineer", "Machine Learning Engineer", "Data Scientist"],
+    "question": "In a Retrieval-Augmented Generation (RAG) system, how do you prevent hallucinations and defend against prompt injection inside retrieved or user-supplied text?",
+    "expected_concepts": ["grounding", "citations", "threshold", "fallback", "delimit", "untrusted", "schema", "validation"],
+    "model_answer_outline": [
+      "Enforce relevance thresholds and instruct the model to refuse or return a safe fallback when no verified chunks match.",
+      "Require source citations and validate output against strict JSON/Pydantic schemas.",
+      "Separate system instructions from untrusted content using explicit delimiters and disallow tool execution from document text."
+    ],
+    "follow_up_question": "How would you combine keyword search and vector embeddings in hybrid retrieval, and why?"
+  },
+  {
+    "question_id": "TECH_WEB_BEG_01",
+    "category": "technical",
+    "difficulty": "beginner",
+    "focus_skill": "JavaScript",
+    "roles": ["Frontend Developer", "Full Stack Developer", "UI/UX Designer"],
+    "question": "Explain the difference between synchronous and asynchronous JavaScript execution, and how async/await works with fetch().",
+    "expected_concepts": ["event loop", "promise", "async", "await", "non-blocking", "fetch", "try", "catch"],
+    "model_answer_outline": [
+      "JavaScript is single-threaded; asynchronous operations avoid blocking the UI thread via the event loop.",
+      "fetch() returns a Promise that resolves to a Response object.",
+      "async/await provides readable syntax over Promises and pairs with try/catch for network error handling."
+    ],
+    "follow_up_question": "What happens if fetch() receives an HTTP 404 or 500 response—does the Promise reject automatically?"
+  },
+  {
+    "question_id": "HR_01",
+    "category": "hr",
+    "difficulty": "beginner",
+    "focus_skill": "Communication",
+    "roles": ["All"],
+    "question": "Tell me about your motivation for pursuing your target role and how your academic projects have prepared you for it.",
+    "expected_concepts": ["motivation", "project", "skills", "learning", "goal", "impact"],
+    "model_answer_outline": [
+      "Connect genuine interest in the field to concrete coursework or hands-on projects.",
+      "Highlight 1–2 measurable outcomes or technical challenges overcome.",
+      "Articulate a clear short-term growth goal aligned with the role."
+    ],
+    "follow_up_question": "Which skill gap are you actively working on right now, and how are you practicing it?"
+  },
+  {
+    "question_id": "HR_02",
+    "category": "hr",
+    "difficulty": "intermediate",
+    "focus_skill": "Communication",
+    "roles": ["All"],
+    "question": "How do you prioritize multiple deadlines when coursework, exams, and team project deliverables overlap?",
+    "expected_concepts": ["prioritize", "deadline", "schedule", "communicate", "breakdown", "impact"],
+    "model_answer_outline": [
+      "Assess urgency and impact across deliverables and break large tasks into time-boxed milestones.",
+      "Communicate early with teammates or instructors if trade-offs are needed.",
+      "Share a specific example of managing a busy week successfully."
+    ],
+    "follow_up_question": "Tell me about a time a plan slipped—how did you recover?"
+  },
+  {
+    "question_id": "BEH_01",
+    "category": "behavioral",
+    "difficulty": "beginner",
+    "focus_skill": "Leadership",
+    "roles": ["All"],
+    "question": "Describe a situation where you collaborated on a team project and faced a disagreement over technical design. How did you handle it?",
+    "expected_concepts": ["situation", "task", "action", "result", "listen", "trade-off", "consensus"],
+    "model_answer_outline": [
+      "Use STAR structure (Situation, Task, Action, Result).",
+      "Show active listening and objective comparison of trade-offs rather than personal preference.",
+      "Explain the final decision and measurable outcome for the team."
+    ],
+    "follow_up_question": "Looking back, what would you do differently in that collaboration?"
+  },
+  {
+    "question_id": "BEH_02",
+    "category": "behavioral",
+    "difficulty": "intermediate",
+    "focus_skill": "Communication",
+    "roles": ["All"],
+    "question": "Tell me about a difficult technical bug or problem you debugged recently. Walk me through your troubleshooting process.",
+    "expected_concepts": ["reproduce", "isolate", "hypothesis", "logs", "test", "root cause", "fix"],
+    "model_answer_outline": [
+      "Reproduce the bug reliably and inspect logs or minimal inputs.",
+      "Form and test hypotheses systematically to isolate the root cause.",
+      "Verify the fix with tests to prevent regressions."
+    ],
+    "follow_up_question": "How did you verify that your fix did not introduce side effects elsewhere?"
+  }
+]

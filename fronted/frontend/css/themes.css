@@ -1,0 +1,132 @@
+/* ==========================================================================
+   EduPath AI — Light & Dark Themes (WCAG 2.2 AA & Color-Blind-Safe Palette)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Brand & Accent */
+  --color-primary: #3b5bdb;
+  --color-primary-hover: #2f49b8;
+  --color-primary-soft: #edf2ff;
+  --color-primary-text: #1e3a8a;
+
+  --color-secondary: #0f766e;
+  --color-secondary-hover: #115e59;
+  --color-secondary-soft: #f0fdfa;
+
+  /* Surfaces & Backgrounds */
+  --bg-app: #f4f6fb;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --bg-sidebar: #ffffff;
+  --bg-topbar: rgba(255, 255, 255, 0.92);
+  --bg-backdrop: rgba(15, 23, 42, 0.55);
+
+  /* Typography Colors */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-inverse: #ffffff;
+
+  /* Borders */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Semantic & Color-Blind-Safe Status Tokens (Blue / Teal / Amber / Magenta-Coral) */
+  --status-low-bg: #e6fcf5;
+  --status-low-border: #0f766e;
+  --status-low-text: #0b5345;
+
+  --status-moderate-bg: #fff8e1;
+  --status-moderate-border: #b45309;
+  --status-moderate-text: #78350f;
+
+  --status-high-bg: #fff0f6;
+  --status-high-border: #be185d;
+  --status-high-text: #831843;
+
+  --status-info-bg: #eff6ff;
+  --status-info-border: #1d4ed8;
+  --status-info-text: #1e3a8a;
+
+  /* Focus Ring (WCAG 2.2 >= 3:1 contrast) */
+  --focus-ring: #1d4ed8;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+
+  /* Chart Palette */
+  --chart-grid: rgba(100, 116, 139, 0.16);
+  --chart-tick: #475569;
+  --chart-1: #3b5bdb;
+  --chart-2: #0f766e;
+  --chart-3: #d97706;
+  --chart-4: #be185d;
+  --chart-5: #7c3aed;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #748ffc;
+  --color-primary-hover: #91a7ff;
+  --color-primary-soft: rgba(116, 143, 252, 0.16);
+  --color-primary-text: #dbe4ff;
+
+  --color-secondary: #2dd4bf;
+  --color-secondary-hover: #5eead4;
+  --color-secondary-soft: rgba(45, 212, 191, 0.15);
+
+  --bg-app: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-alt: #1e293b;
+  --bg-surface-hover: #243247;
+  --bg-sidebar: #0f172a;
+  --bg-topbar: rgba(15, 23, 42, 0.92);
+  --bg-backdrop: rgba(2, 6, 23, 0.72);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+
+  --status-low-bg: rgba(45, 212, 191, 0.14);
+  --status-low-border: #2dd4bf;
+  --status-low-text: #99f6e4;
+
+  --status-moderate-bg: rgba(251, 191, 36, 0.14);
+  --status-moderate-border: #fbbf24;
+  --status-moderate-text: #fde68a;
+
+  --status-high-bg: rgba(244, 114, 182, 0.16);
+  --status-high-border: #f472b6;
+  --status-high-text: #fbcfe8;
+
+  --status-info-bg: rgba(96, 165, 250, 0.16);
+  --status-info-border: #60a5fa;
+  --status-info-text: #bfdbfe;
+
+  --focus-ring: #93c5fd;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+
+  --chart-grid: rgba(148, 163, 184, 0.18);
+  --chart-tick: #cbd5e1;
+  --chart-1: #748ffc;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #f472b6;
+  --chart-5: #a78bfa;
+}

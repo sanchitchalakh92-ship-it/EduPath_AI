@@ -1,0 +1,202 @@
+[
+  {
+    "role_name": "Python Developer",
+    "required_skills": ["Python", "SQL", "Git", "REST APIs", "Software Testing"],
+    "nice_to_have_skills": ["Flask", "Django", "FastAPI", "Docker", "PostgreSQL"],
+    "academic_relevance": {"programming": 1.0, "database": 0.7, "mathematics": 0.5},
+    "skill_weights": {"Python": 1.4, "SQL": 1.0, "Git": 0.9, "REST APIs": 1.1, "Software Testing": 1.0},
+    "interest_tags": ["software engineering", "backend", "automation", "python", "web development"],
+    "role_description": "Designs, builds, and tests server-side applications, automation pipelines, and APIs using Python.",
+    "source_reference": "O*NET 15-1252.00 (Software Developers)"
+  },
+  {
+    "role_name": "Java Developer",
+    "required_skills": ["Java", "SQL", "Git", "REST APIs", "Spring Boot"],
+    "nice_to_have_skills": ["Docker", "MySQL", "Software Testing", "CI/CD", "Linux"],
+    "academic_relevance": {"programming": 1.0, "database": 0.8, "mathematics": 0.5},
+    "skill_weights": {"Java": 1.4, "Spring Boot": 1.2, "SQL": 1.0, "REST APIs": 1.1, "Git": 0.8},
+    "interest_tags": ["software engineering", "enterprise", "backend", "java"],
+    "role_description": "Develops scalable enterprise services, APIs, and backend modules using Java and Spring ecosystems.",
+    "source_reference": "O*NET 15-1252.00 (Software Developers)"
+  },
+  {
+    "role_name": "Frontend Developer",
+    "required_skills": ["HTML", "CSS", "JavaScript", "React", "Git"],
+    "nice_to_have_skills": ["TypeScript", "UI/UX Design", "REST APIs", "Software Testing"],
+    "academic_relevance": {"programming": 0.9, "mathematics": 0.4, "database": 0.3},
+    "skill_weights": {"HTML": 1.0, "CSS": 1.0, "JavaScript": 1.3, "React": 1.2, "Git": 0.8},
+    "interest_tags": ["web development", "frontend", "design", "ui/ux", "javascript"],
+    "role_description": "Implements accessible, responsive browser interfaces and interactive client-side web applications.",
+    "source_reference": "O*NET 15-1254.00 (Web Developers)"
+  },
+  {
+    "role_name": "Backend Developer",
+    "required_skills": ["Python", "SQL", "REST APIs", "PostgreSQL", "Git"],
+    "nice_to_have_skills": ["Flask", "FastAPI", "Node.js", "Docker", "Redis", "Linux"],
+    "academic_relevance": {"programming": 1.0, "database": 1.0, "mathematics": 0.5},
+    "skill_weights": {"Python": 1.2, "SQL": 1.2, "REST APIs": 1.3, "PostgreSQL": 1.0, "Git": 0.8},
+    "interest_tags": ["backend", "apis", "databases", "software engineering", "systems"],
+    "role_description": "Architects server logic, authentication flows, data models, and high-reliability REST APIs.",
+    "source_reference": "O*NET 15-1252.00 (Software Developers)"
+  },
+  {
+    "role_name": "Full Stack Developer",
+    "required_skills": ["HTML", "CSS", "JavaScript", "React", "Python", "SQL", "REST APIs", "Git"],
+    "nice_to_have_skills": ["Node.js", "Flask", "PostgreSQL", "Docker", "TypeScript"],
+    "academic_relevance": {"programming": 1.0, "database": 0.8, "mathematics": 0.5},
+    "skill_weights": {"JavaScript": 1.2, "React": 1.1, "Python": 1.1, "SQL": 1.0, "REST APIs": 1.1, "HTML": 0.8, "CSS": 0.8, "Git": 0.8},
+    "interest_tags": ["web development", "full stack", "frontend", "backend", "product building"],
+    "role_description": "Builds end-to-end web platforms spanning frontend UI components, backend APIs, and relational databases.",
+    "source_reference": "O*NET 15-1254.00 & 15-1252.00"
+  },
+  {
+    "role_name": "Data Analyst",
+    "required_skills": ["Python", "SQL", "Pandas", "Data Visualization", "Statistics", "Excel"],
+    "nice_to_have_skills": ["NumPy", "Communication", "PostgreSQL", "ETL"],
+    "academic_relevance": {"mathematics": 0.9, "database": 0.9, "programming": 0.7},
+    "skill_weights": {"SQL": 1.3, "Python": 1.1, "Pandas": 1.2, "Data Visualization": 1.2, "Statistics": 1.1, "Excel": 0.9},
+    "interest_tags": ["data analytics", "data science", "business intelligence", "artificial intelligence", "visualization"],
+    "role_description": "Cleans, queries, analyzes, and visualizes datasets to uncover actionable operational and academic insights.",
+    "source_reference": "O*NET 15-2051.00 (Data Scientists / Analysts)"
+  },
+  {
+    "role_name": "Data Scientist",
+    "required_skills": ["Python", "SQL", "Pandas", "NumPy", "Statistics", "Machine Learning", "Scikit-Learn"],
+    "nice_to_have_skills": ["Data Visualization", "Deep Learning", "NLP", "Communication"],
+    "academic_relevance": {"mathematics": 1.0, "programming": 0.9, "database": 0.8},
+    "skill_weights": {"Python": 1.2, "Statistics": 1.3, "Machine Learning": 1.4, "Pandas": 1.1, "Scikit-Learn": 1.1, "SQL": 1.0, "NumPy": 0.9},
+    "interest_tags": ["data science", "artificial intelligence", "machine learning", "statistics", "research"],
+    "role_description": "Applies statistical modeling, experimentation, and machine learning to solve complex predictive problems.",
+    "source_reference": "O*NET 15-2051.00 (Data Scientists)"
+  },
+  {
+    "role_name": "Machine Learning Engineer",
+    "required_skills": ["Python", "NumPy", "Pandas", "Scikit-Learn", "Machine Learning", "Deep Learning", "Git"],
+    "nice_to_have_skills": ["Docker", "MLOps", "SQL", "FastAPI", "AWS"],
+    "academic_relevance": {"mathematics": 1.0, "programming": 1.0, "database": 0.6},
+    "skill_weights": {"Python": 1.2, "Machine Learning": 1.4, "Scikit-Learn": 1.2, "Deep Learning": 1.2, "NumPy": 0.9, "Pandas": 0.9, "Git": 0.8},
+    "interest_tags": ["machine learning", "artificial intelligence", "mlops", "deep learning"],
+    "role_description": "Productionizes machine learning pipelines, feature engineering, model evaluation, and inference APIs.",
+    "source_reference": "O*NET 15-2051.00 & 15-1252.00"
+  },
+  {
+    "role_name": "AI Engineer",
+    "required_skills": ["Python", "Machine Learning", "NLP", "LLMs", "REST APIs", "Git"],
+    "nice_to_have_skills": ["Deep Learning", "FastAPI", "Docker", "Pandas", "Scikit-Learn"],
+    "academic_relevance": {"programming": 1.0, "mathematics": 0.9, "database": 0.6},
+    "skill_weights": {"Python": 1.2, "LLMs": 1.4, "NLP": 1.3, "Machine Learning": 1.2, "REST APIs": 1.0, "Git": 0.8},
+    "interest_tags": ["artificial intelligence", "generative ai", "llms", "nlp", "machine learning"],
+    "role_description": "Builds applied AI systems combining LLMs, retrieval-augmented generation, NLP pipelines, and guardrails.",
+    "source_reference": "O*NET 15-1221.00 (Computer and Information Research Scientists)"
+  },
+  {
+    "role_name": "Cloud Engineer",
+    "required_skills": ["Linux", "AWS", "Networking", "Docker", "Terraform"],
+    "nice_to_have_skills": ["Azure", "GCP", "Python", "CI/CD", "Kubernetes"],
+    "academic_relevance": {"programming": 0.7, "database": 0.6, "mathematics": 0.5},
+    "skill_weights": {"AWS": 1.4, "Linux": 1.2, "Networking": 1.1, "Docker": 1.1, "Terraform": 1.2},
+    "interest_tags": ["cloud computing", "infrastructure", "devops", "systems"],
+    "role_description": "Designs, provisions, and secures cloud infrastructure, networking, and automated deployments.",
+    "source_reference": "O*NET 15-1244.00 (Network and Computer Systems Administrators)"
+  },
+  {
+    "role_name": "DevOps Engineer",
+    "required_skills": ["Linux", "Git", "Docker", "Kubernetes", "CI/CD"],
+    "nice_to_have_skills": ["AWS", "Terraform", "Python", "Networking"],
+    "academic_relevance": {"programming": 0.8, "database": 0.5, "mathematics": 0.4},
+    "skill_weights": {"Docker": 1.3, "CI/CD": 1.3, "Kubernetes": 1.2, "Linux": 1.2, "Git": 0.9},
+    "interest_tags": ["devops", "automation", "cloud computing", "infrastructure"],
+    "role_description": "Automates build, test, container orchestration, and continuous delivery pipelines for reliable software.",
+    "source_reference": "O*NET 15-1252.00 / DevOps Practice"
+  },
+  {
+    "role_name": "Cybersecurity Analyst",
+    "required_skills": ["Network Security", "Networking", "Linux", "Penetration Testing"],
+    "nice_to_have_skills": ["Python", "SQL", "AWS", "Communication"],
+    "academic_relevance": {"programming": 0.7, "database": 0.6, "mathematics": 0.6},
+    "skill_weights": {"Network Security": 1.4, "Networking": 1.3, "Linux": 1.1, "Penetration Testing": 1.2},
+    "interest_tags": ["cybersecurity", "security", "ethical hacking", "networking"],
+    "role_description": "Monitors, assesses, and hardens systems against vulnerabilities, network intrusions, and application threats.",
+    "source_reference": "O*NET 15-1212.00 (Information Security Analysts)"
+  },
+  {
+    "role_name": "UI/UX Designer",
+    "required_skills": ["UI/UX Design", "HTML", "CSS", "Communication"],
+    "nice_to_have_skills": ["JavaScript", "React", "Project Management"],
+    "academic_relevance": {"programming": 0.5, "mathematics": 0.3, "database": 0.2},
+    "skill_weights": {"UI/UX Design": 1.5, "HTML": 0.9, "CSS": 0.9, "Communication": 1.1},
+    "interest_tags": ["design", "ui/ux", "frontend", "human computer interaction", "web development"],
+    "role_description": "Crafts intuitive user journeys, wireframes, prototypes, and accessible design systems.",
+    "source_reference": "O*NET 15-1255.00 (Web and Digital Interface Designers)"
+  },
+  {
+    "role_name": "Database Administrator",
+    "required_skills": ["SQL", "PostgreSQL", "MySQL", "Linux"],
+    "nice_to_have_skills": ["MongoDB", "Redis", "Python", "ETL", "AWS"],
+    "academic_relevance": {"database": 1.0, "programming": 0.6, "mathematics": 0.6},
+    "skill_weights": {"SQL": 1.4, "PostgreSQL": 1.3, "MySQL": 1.2, "Linux": 1.0},
+    "interest_tags": ["databases", "data management", "backend", "systems"],
+    "role_description": "Maintains relational and NoSQL database schemas, query tuning, backups, and access integrity.",
+    "source_reference": "O*NET 15-1242.00 (Database Administrators)"
+  },
+  {
+    "role_name": "Software Tester",
+    "required_skills": ["Software Testing", "Python", "SQL", "Git"],
+    "nice_to_have_skills": ["Java", "JavaScript", "CI/CD", "REST APIs", "Communication"],
+    "academic_relevance": {"programming": 0.8, "database": 0.6, "mathematics": 0.5},
+    "skill_weights": {"Software Testing": 1.5, "Python": 1.0, "SQL": 0.9, "Git": 0.8},
+    "interest_tags": ["quality assurance", "testing", "software engineering", "automation"],
+    "role_description": "Designs test plans, automated regression suites, and API verification checks for software releases.",
+    "source_reference": "O*NET 15-1253.00 (Software Quality Assurance Analysts and Testers)"
+  },
+  {
+    "role_name": "Business Analyst",
+    "required_skills": ["SQL", "Excel", "Data Visualization", "Communication", "Statistics"],
+    "nice_to_have_skills": ["Python", "Project Management", "Pandas"],
+    "academic_relevance": {"mathematics": 0.7, "database": 0.8, "programming": 0.4},
+    "skill_weights": {"SQL": 1.2, "Excel": 1.2, "Data Visualization": 1.1, "Communication": 1.3, "Statistics": 1.0},
+    "interest_tags": ["business analytics", "product", "data analytics", "management"],
+    "role_description": "Translates organizational requirements and operational metrics into clear specifications and dashboards.",
+    "source_reference": "O*NET 13-1111.00 (Management Analysts)"
+  },
+  {
+    "role_name": "Product Manager",
+    "required_skills": ["Project Management", "Communication", "Leadership", "Data Visualization"],
+    "nice_to_have_skills": ["UI/UX Design", "SQL", "Statistics"],
+    "academic_relevance": {"mathematics": 0.5, "database": 0.4, "programming": 0.5},
+    "skill_weights": {"Project Management": 1.4, "Communication": 1.4, "Leadership": 1.2, "Data Visualization": 1.0},
+    "interest_tags": ["product management", "leadership", "strategy", "ux", "business"],
+    "role_description": "Defines product roadmaps, user priorities, success metrics, and cross-functional delivery.",
+    "source_reference": "O*NET 11-2021.00 / Product Management"
+  },
+  {
+    "role_name": "Mobile App Developer",
+    "required_skills": ["Flutter", "Kotlin", "REST APIs", "Git"],
+    "nice_to_have_skills": ["React Native", "JavaScript", "Java", "SQLite", "UI/UX Design"],
+    "academic_relevance": {"programming": 1.0, "database": 0.6, "mathematics": 0.4},
+    "skill_weights": {"Flutter": 1.3, "Kotlin": 1.3, "REST APIs": 1.0, "Git": 0.8},
+    "interest_tags": ["mobile development", "android", "ios", "apps", "software engineering"],
+    "role_description": "Develops responsive cross-platform and native mobile applications connected to cloud APIs.",
+    "source_reference": "O*NET 15-1252.00 (Software Developers)"
+  },
+  {
+    "role_name": "Data Engineer",
+    "required_skills": ["Python", "SQL", "ETL", "Apache Spark", "PostgreSQL"],
+    "nice_to_have_skills": ["AWS", "Docker", "Linux", "Pandas", "Git"],
+    "academic_relevance": {"database": 1.0, "programming": 0.9, "mathematics": 0.7},
+    "skill_weights": {"Python": 1.2, "SQL": 1.3, "ETL": 1.4, "Apache Spark": 1.3, "PostgreSQL": 1.0},
+    "interest_tags": ["data engineering", "big data", "databases", "cloud computing"],
+    "role_description": "Builds reliable batch and streaming data pipelines, warehouses, and transformation workflows.",
+    "source_reference": "O*NET 15-1243.00 (Database Architects)"
+  },
+  {
+    "role_name": "Network Engineer",
+    "required_skills": ["Networking", "Linux", "Network Security"],
+    "nice_to_have_skills": ["AWS", "Python", "Docker", "Communication"],
+    "academic_relevance": {"programming": 0.5, "database": 0.4, "mathematics": 0.6},
+    "skill_weights": {"Networking": 1.5, "Linux": 1.2, "Network Security": 1.2},
+    "interest_tags": ["networking", "infrastructure", "cybersecurity", "systems"],
+    "role_description": "Configures, troubleshoots, and secures enterprise network topologies, routing, and connectivity.",
+    "source_reference": "O*NET 15-1241.00 (Computer Network Architects)"
+  }
+]

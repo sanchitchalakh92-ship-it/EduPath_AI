@@ -1,0 +1,1503 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "EduPath AI",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/api/health": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    }
+   }
+  },
+  "/api/auth/register": {
+   "post": {
+    "responses": {
+     "201": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "email": {
+          "maxLength": 120,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "title": "Email",
+          "type": "string"
+         },
+         "password": {
+          "maxLength": 128,
+          "minLength": 8,
+          "title": "Password",
+          "type": "string"
+         },
+         "full_name": {
+          "maxLength": 80,
+          "minLength": 2,
+          "title": "Full Name",
+          "type": "string"
+         },
+         "status": {
+          "default": "enrolled",
+          "pattern": "^(applicant|enrolled)$",
+          "title": "Status",
+          "type": "string"
+         }
+        },
+        "required": [
+         "email",
+         "password",
+         "full_name"
+        ],
+        "title": "Register",
+        "type": "object"
+       },
+       "example": {
+        "email": "new@demo.edu",
+        "password": "Demo@12345",
+        "full_name": "New Demo",
+        "status": "applicant"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "email": {
+          "maxLength": 120,
+          "title": "Email",
+          "type": "string"
+         },
+         "password": {
+          "maxLength": 128,
+          "title": "Password",
+          "type": "string"
+         }
+        },
+        "required": [
+         "email",
+         "password"
+        ],
+        "title": "Login",
+        "type": "object"
+       },
+       "example": {
+        "email": "ready@demo.edu",
+        "password": "Demo@12345"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/roles": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/students/{sid}": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "patch": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "full_name": {
+          "anyOf": [
+           {
+            "maxLength": 80,
+            "minLength": 2,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Full Name"
+         },
+         "program": {
+          "anyOf": [
+           {
+            "maxLength": 80,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Program"
+         },
+         "semester": {
+          "anyOf": [
+           {
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Semester"
+         },
+         "interests": {
+          "anyOf": [
+           {
+            "maxLength": 300,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Interests"
+         },
+         "target_role_id": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Target Role Id"
+         }
+        },
+        "title": "ProfileIn",
+        "type": "object"
+       },
+       "example": {
+        "interests": "APIs",
+        "target_role_id": 1
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/students/{sid}/skills": {
+   "put": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "skills": {
+          "items": {
+           "$ref": "#/components/schemas/SkillIn"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Skills",
+          "type": "array"
+         }
+        },
+        "required": [
+         "skills"
+        ],
+        "title": "SkillsIn",
+        "type": "object"
+       },
+       "example": {
+        "skills": [
+         {
+          "name": "Docker",
+          "proficiency": 2
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/skills/{name}": {
+   "delete": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/students/{sid}/resume": {
+   "post": {
+    "responses": {
+     "201": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admission-chat": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "message": {
+          "maxLength": 500,
+          "minLength": 2,
+          "title": "Message",
+          "type": "string"
+         }
+        },
+        "required": [
+         "message"
+        ],
+        "title": "Chat",
+        "type": "object"
+       },
+       "example": {
+        "message": "What documents do I need?"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/predict-risk": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "student_id": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Student Id"
+         }
+        },
+        "title": "Target",
+        "type": "object"
+       },
+       "example": {}
+      }
+     }
+    }
+   }
+  },
+  "/api/analyze-resume": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "resume_id": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Resume Id"
+         }
+        },
+        "title": "ResumeIn",
+        "type": "object"
+       },
+       "example": {}
+      }
+     }
+    }
+   }
+  },
+  "/api/career-recommend": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+       },
+       "example": {}
+      }
+     }
+    }
+   }
+  },
+  "/api/learning-path": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+       },
+       "example": {}
+      }
+     }
+    }
+   }
+  },
+  "/api/learning-items/{item_id}": {
+   "patch": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "completed": {
+          "title": "Completed",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "completed"
+        ],
+        "title": "ItemIn",
+        "type": "object"
+       },
+       "example": {
+        "completed": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/learning-plan": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/interview/start": {
+   "post": {
+    "responses": {
+     "201": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "role_id": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Role Id"
+         }
+        },
+        "title": "Start",
+        "type": "object"
+       },
+       "example": {
+        "role_id": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/interview/respond": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "session_id": {
+          "title": "Session Id",
+          "type": "integer"
+         },
+         "answer": {
+          "maxLength": 3000,
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+         }
+        },
+        "required": [
+         "session_id",
+         "answer"
+        ],
+        "title": "Respond",
+        "type": "object"
+       },
+       "example": {
+        "session_id": 2,
+        "answer": "For example, in my project I chose it because it was simple."
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/interviews": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/students/{sid}/history": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/notifications": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/notifications/{nid}/read": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "nid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/courses": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "post": {
+    "responses": {
+     "201": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "code": {
+          "maxLength": 12,
+          "minLength": 2,
+          "title": "Code",
+          "type": "string"
+         },
+         "name": {
+          "maxLength": 80,
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+         },
+         "faculty_id": {
+          "anyOf": [
+           {
+            "type": "integer"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Faculty Id"
+         }
+        },
+        "required": [
+         "code",
+         "name"
+        ],
+        "title": "CourseIn",
+        "type": "object"
+       },
+       "example": {
+        "code": "CS399",
+        "name": "Cloud",
+        "faculty_id": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/courses/{cid}": {
+   "patch": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "maxLength": 80,
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "title": "CourseEdit",
+        "type": "object"
+       },
+       "example": {
+        "name": "Cloud Basics"
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/enrollments": {
+   "post": {
+    "responses": {
+     "201": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "student_id": {
+          "title": "Student Id",
+          "type": "integer"
+         },
+         "course_id": {
+          "title": "Course Id",
+          "type": "integer"
+         }
+        },
+        "required": [
+         "student_id",
+         "course_id"
+        ],
+        "title": "EnrollIn",
+        "type": "object"
+       },
+       "example": {
+        "student_id": 4,
+        "course_id": 4
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/students/{sid}/academics": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/grades": {
+   "post": {
+    "responses": {
+     "201": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "score": {
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+         },
+         "max_score": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Max Score",
+          "type": "number"
+         },
+         "enrollment_id": {
+          "title": "Enrollment Id",
+          "type": "integer"
+         },
+         "assessment": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Assessment",
+          "type": "string"
+         }
+        },
+        "required": [
+         "score",
+         "max_score",
+         "enrollment_id",
+         "assessment"
+        ],
+        "title": "GradeIn",
+        "type": "object"
+       },
+       "example": {
+        "enrollment_id": 91,
+        "assessment": "Quiz",
+        "score": 8,
+        "max_score": 10
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/grades/{rid}": {
+   "patch": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "score": {
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+         },
+         "max_score": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Max Score",
+          "type": "number"
+         }
+        },
+        "required": [
+         "score",
+         "max_score"
+        ],
+        "title": "GradeEdit",
+        "type": "object"
+       },
+       "example": {
+        "score": 9,
+        "max_score": 10
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/attendance": {
+   "post": {
+    "responses": {
+     "201": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "enrollment_id": {
+          "title": "Enrollment Id",
+          "type": "integer"
+         },
+         "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+         },
+         "present": {
+          "title": "Present",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "enrollment_id",
+         "date",
+         "present"
+        ],
+        "title": "AttendanceIn",
+        "type": "object"
+       },
+       "example": {
+        "enrollment_id": 91,
+        "date": "2026-12-11",
+        "present": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/attendance/{rid}": {
+   "patch": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "present": {
+          "title": "Present",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "present"
+        ],
+        "title": "AttendanceEdit",
+        "type": "object"
+       },
+       "example": {
+        "present": false
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/faculty/class-overview": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/faculty/at-risk": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/api/faculty/export.csv": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "Standard envelope"
+     },
+     "default": {
+      "description": "Error envelope"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "SkillIn": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "proficiency": {
+      "default": 1,
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Proficiency",
+      "type": "integer"
+     },
+     "verified": {
+      "default": false,
+      "title": "Verified",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "SkillIn",
+    "type": "object"
+   }
+  },
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}

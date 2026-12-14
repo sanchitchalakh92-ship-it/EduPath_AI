@@ -1,0 +1,62 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "starterQuestions": [
+      "What are the eligibility requirements for B.Tech Computer Science?",
+      "When is the Fall 2027 application deadline?",
+      "How do I apply for merit-based tuition scholarships?",
+      "What documents are needed for transfer credit evaluation?"
+    ],
+    "contactInfo": {
+      "office": "EduPath University Admissions Office",
+      "email": "admissions@edupath.edu",
+      "phone": "+1 (555) 234-8900",
+      "hours": "Mon–Fri, 9:00 AM – 5:00 PM"
+    },
+    "history": [
+      {
+        "question": "What are the eligibility requirements for B.Tech Computer Science?",
+        "answer": "Applicants must have completed 10+2 (or equivalent) with Physics, Chemistry, and Mathematics and a minimum aggregate of 60%, plus a valid qualifying entrance score.",
+        "grounded": true,
+        "citations": [
+          { "title": "Undergraduate Admissions Handbook 2026–27 (Section 2.1)", "urlOrSection": "#ug-eligibility" }
+        ]
+      }
+    ],
+    "knowledgeBase": [
+      {
+        "keywords": ["eligibility", "b.tech", "computer science", "requirements"],
+        "answer": "For B.Tech Computer Science, applicants must complete Grade 12 (or equivalent) with Physics, Chemistry, and Mathematics with at least 60% aggregate marks and submit an approved entrance test score.",
+        "citations": [
+          { "title": "Undergraduate Admissions Handbook 2026–27 (Section 2.1)", "urlOrSection": "#ug-eligibility" }
+        ]
+      },
+      {
+        "keywords": ["deadline", "fall", "application", "date"],
+        "answer": "Priority applications for the Fall intake close on March 31, and regular decision applications close on May 15.",
+        "citations": [
+          { "title": "Academic Admissions Calendar 2026–27", "urlOrSection": "#admissions-calendar" }
+        ]
+      },
+      {
+        "keywords": ["scholarship", "tuition", "merit", "financial"],
+        "answer": "Merit scholarships (25% to 75% tuition waiver) are evaluated automatically for priority applicants who submit transcripts before March 31. Need-based aid requires the separate Financial Aid Form.",
+        "citations": [
+          { "title": "Financial Aid & Scholarships Policy (Section 4.3)", "urlOrSection": "#scholarships" }
+        ]
+      },
+      {
+        "keywords": ["transfer", "credit", "documents"],
+        "answer": "Transfer applicants must submit official sealed university transcripts, course syllabi for credit mapping, and a letter of good standing from their current institution.",
+        "citations": [
+          { "title": "Transfer Student Guidelines (Section 6.2)", "urlOrSection": "#transfer-credits" }
+        ]
+      }
+    ]
+  },
+  "confidence": 0.9,
+  "warnings": [],
+  "error": null
+}

@@ -1,0 +1,138 @@
+{
+  "is_synthetic_audit": true,
+  "production_dataset_audit": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "fairness_assessed": false,
+      "assessment_status": "Group fairness could not be assessed: No authorized group_column supplied.",
+      "protected_attributes_excluded_from_model": true,
+      "model_feature_audit": {
+        "checked": true,
+        "excluded": true,
+        "model_features": [
+          "attendance_percentage",
+          "internal_marks_avg",
+          "assignment_completion",
+          "study_hours_per_week",
+          "previous_performance"
+        ],
+        "overlap_with_protected": []
+      },
+      "total_records": 1200,
+      "group_metrics": {},
+      "disparities": {},
+      "proxy_risks": [
+        {
+          "feature": "attendance_percentage",
+          "proxy_concern": "Low attendance may reflect commute distance, health, caregiving, or part-time work rather than lack of motivation.",
+          "mitigation": "Treat attendance-driven risk flags as supportive outreach prompts, never disciplinary triggers."
+        },
+        {
+          "feature": "study_hours_per_week",
+          "proxy_concern": "Self-reported study hours may correlate with household responsibilities or quiet study space access.",
+          "mitigation": "Pair risk insights with flexible scheduling and campus/peer study support."
+        },
+        {
+          "feature": "previous_performance",
+          "proxy_concern": "Prior marks may reflect earlier school resource differences.",
+          "mitigation": "Combine with current-semester formative support and never exclude students from opportunities."
+        }
+      ],
+      "limitations": [
+        "Training dataset is synthetic and does not capture real institutional demographic distributions.",
+        "Protected attributes (gender, caste, religion, disability, socioeconomic status) are excluded from predictive modeling.",
+        "When authorized audit group columns are unavailable, group-level parity cannot be empirically verified."
+      ],
+      "recommendations": [
+        "Maintain strict exclusion of protected attributes from predictive features.",
+        "If lawful and authorized institutional audit data becomes available, re-run run_fairness_audit with the designated group_column."
+      ]
+    },
+    "confidence": null,
+    "warnings": [
+      "Group fairness could not be assessed (No authorized group_column supplied.)."
+    ],
+    "error": null
+  },
+  "synthetic_cohort_stress_test": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "fairness_assessed": true,
+      "group_column": "synthetic_cohort_tag",
+      "protected_attributes_excluded_from_model": true,
+      "model_feature_audit": {
+        "checked": true,
+        "excluded": true,
+        "model_features": [
+          "attendance_percentage",
+          "internal_marks_avg",
+          "assignment_completion",
+          "study_hours_per_week",
+          "previous_performance"
+        ],
+        "overlap_with_protected": []
+      },
+      "total_records": 1200,
+      "group_metrics": {
+        "cohort_a": {
+          "count": 587,
+          "actual_at_risk_rate": 0.2862,
+          "predicted_at_risk_rate": 0.3475,
+          "precision": 0.6127,
+          "recall": 0.744,
+          "false_positive_rate": 0.1885,
+          "false_negative_rate": 0.256
+        },
+        "cohort_b": {
+          "count": 613,
+          "actual_at_risk_rate": 0.3051,
+          "predicted_at_risk_rate": 0.3622,
+          "precision": 0.6577,
+          "recall": 0.7807,
+          "false_positive_rate": 0.1784,
+          "false_negative_rate": 0.2193
+        }
+      },
+      "disparities": {
+        "recall_gap": 0.0367,
+        "precision_gap": 0.045,
+        "false_positive_rate_gap": 0.0101,
+        "false_negative_rate_gap": 0.0367,
+        "predicted_at_risk_rate_gap": 0.0147
+      },
+      "proxy_risks": [
+        {
+          "feature": "attendance_percentage",
+          "proxy_concern": "Low attendance may reflect commute distance, health, caregiving, or part-time work rather than lack of motivation.",
+          "mitigation": "Treat attendance-driven risk flags as supportive outreach prompts, never disciplinary triggers."
+        },
+        {
+          "feature": "study_hours_per_week",
+          "proxy_concern": "Self-reported study hours may correlate with household responsibilities or quiet study space access.",
+          "mitigation": "Pair risk insights with flexible scheduling and campus/peer study support."
+        },
+        {
+          "feature": "previous_performance",
+          "proxy_concern": "Prior marks may reflect earlier school resource differences.",
+          "mitigation": "Combine with current-semester formative support and never exclude students from opportunities."
+        }
+      ],
+      "limitations": [
+        "Training dataset is synthetic and does not capture real institutional demographic distributions.",
+        "Protected attributes (gender, caste, religion, disability, socioeconomic status) are excluded from predictive modeling.",
+        "When authorized audit group columns are unavailable, group-level parity cannot be empirically verified."
+      ],
+      "recommendations": [
+        "Keep academic risk predictions strictly advisory with human-in-the-loop mentoring.",
+        "Monitor subgroup false-negative rates so at-risk students across all cohorts receive timely support."
+      ]
+    },
+    "confidence": 0.85,
+    "warnings": [],
+    "error": null
+  }
+}

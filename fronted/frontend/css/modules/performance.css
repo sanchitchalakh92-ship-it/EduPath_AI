@@ -1,0 +1,45 @@
+/* Performance Prediction & What-If Simulator Styles */
+.gauge-wrap {
+  position: relative;
+  max-width: 240px;
+  height: 180px;
+  margin: 0 auto;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 58% 0 0 0;
+  text-align: center;
+  transform: translateY(-30%);
+}
+
+.factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.factor-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+.slider-group {
+  margin-bottom: var(--space-4);
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}

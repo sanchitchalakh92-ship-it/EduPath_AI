@@ -1,0 +1,49 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "unreadCount": 3,
+    "items": [
+      {
+        "id": "NOTIF-1",
+        "type": "performance",
+        "title": "Academic Check-in: MA301 Attendance",
+        "message": "Probability & Statistics attendance is at 74%. Review your What-If Simulator to see next-week options.",
+        "timestamp": "2026-12-12T15:30:00Z",
+        "read": false,
+        "link": "performance.html"
+      },
+      {
+        "id": "NOTIF-2",
+        "type": "interview",
+        "title": "Interview Feedback Ready",
+        "message": "Your Junior Backend Developer mock interview scored 81/100 with 2 follow-up tips.",
+        "timestamp": "2026-12-10T18:10:00Z",
+        "read": false,
+        "link": "interview-preparation.html"
+      },
+      {
+        "id": "NOTIF-3",
+        "type": "learning",
+        "title": "Learning Deadline Approaching",
+        "message": "Week 2 Pytest coverage lab is scheduled to keep your 4-week streak active.",
+        "timestamp": "2026-12-09T09:00:00Z",
+        "read": false,
+        "link": "learning-path.html"
+      },
+      {
+        "id": "NOTIF-4",
+        "type": "resume",
+        "title": "Resume Analysis Complete",
+        "message": "ATS score updated to 78/100 for Junior Backend Developer.",
+        "timestamp": "2026-12-07T14:20:00Z",
+        "read": true,
+        "link": "resume-analyzer.html"
+      }
+    ]
+  },
+  "confidence": null,
+  "warnings": [],
+  "error": null
+}

@@ -1,0 +1,26 @@
+# Core Python & Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+joblib>=1.3.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+
+# Explainable AI
+shap>=0.44.0
+
+# NLP & Document Processing
+pdfplumber>=0.10.0
+pypdf>=4.0.0
+# Optional heavy neural embeddings (offline TF-IDF/LSA semantic fallback built-in)
+# sentence-transformers>=2.2.0
+
+# LLM HTTP Clients
+httpx>=0.25.0
+requests>=2.31.0
+openai>=1.0.0
+
+# Testing
+pytest>=8.0.0
+reportlab>=4.0.0

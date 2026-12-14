@@ -1,0 +1,73 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "riskScore": 28,
+    "riskCategory": "Low",
+    "advisoryNote": "This estimate is an advisory signal based on recent attendance, coursework, and study habits—not a fixed judgment of your potential.",
+    "strengths": [
+      "Consistent performance in Database Systems and Operating Systems labs",
+      "86% average attendance across core CS courses",
+      "100% on-time submission rate for major programming milestones"
+    ],
+    "factors": [
+      {
+        "name": "Probability & Statistics Attendance (74%)",
+        "impact": "Moderate upward pressure",
+        "plainExplanation": "Missing 2–3 morning lectures in MA301 slightly increases risk because upcoming quiz topics build sequentially.",
+        "recommendation": "Attend the next 3 MA301 classes and review the Lecture 8–10 summary notes."
+      },
+      {
+        "name": "Assignment Completion Consistency (88%)",
+        "impact": "Protective strength",
+        "plainExplanation": "Completing nearly all weekly assignments keeps your continuous evaluation score resilient.",
+        "recommendation": "Maintain your Thursday evening review block for weekly problem sets."
+      },
+      {
+        "name": "Weekly Self-Study Hours (16 hrs/wk)",
+        "impact": "Supportive balance",
+        "plainExplanation": "16 focused hours per week aligns well with your 14-credit workload.",
+        "recommendation": "Dedicate 2 of those hours specifically to worked MA301 practice problems."
+      }
+    ],
+    "attendanceTrend": {
+      "labels": ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5", "Wk 6"],
+      "values": [92, 89, 86, 82, 84, 86]
+    },
+    "marksTrend": {
+      "labels": ["Quiz 1", "Midterm 1", "Lab 2", "Quiz 2", "Midterm 2"],
+      "studentValues": [78, 80, 90, 82, 84],
+      "classAvgValues": [72, 74, 79, 75, 76]
+    },
+    "weeklyPerformance": {
+      "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "studyHours": [2.5, 3.0, 2.0, 3.5, 2.5, 2.5]
+    },
+    "simulatorDefaults": {
+      "attendancePct": 84,
+      "studyHoursPerWeek": 16,
+      "assignmentCompletionPct": 88
+    },
+    "mockSimulations": [
+      {
+        "simulatedRiskScore": 18,
+        "simulatedCategory": "Low",
+        "explanation": "Strong attendance and assignment completion substantially lower estimated academic risk."
+      },
+      {
+        "simulatedRiskScore": 36,
+        "simulatedCategory": "Moderate",
+        "explanation": "Moderate study consistency puts a few upcoming assessments in the watch zone—adding 2 study hours helps."
+      },
+      {
+        "simulatedRiskScore": 64,
+        "simulatedCategory": "High",
+        "explanation": "Lower attendance and missed assignments increase pressure before finals. Pairing with an advisor can help recover quickly."
+      }
+    ]
+  },
+  "confidence": 0.84,
+  "warnings": [],
+  "error": null
+}

@@ -1,0 +1,64 @@
+{
+  "_mock_notice": "Synthetic mock output for frontend development.",
+  "success_example": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "recommendations": [
+        {
+          "role_name": "Full Stack Developer",
+          "match_percentage": 68.4,
+          "skill_match_score": 61.5,
+          "academic_fit_score": 71.2,
+          "interest_fit_score": 79.5,
+          "matched_skills": ["Python", "HTML", "JavaScript"],
+          "skill_gaps": ["CSS", "React", "SQL", "REST APIs", "Git"],
+          "strengths": ["Matches 3 relevant skill(s): Python, HTML, JavaScript", "Strong academic fit (71/100)", "Aligns closely with stated interests"],
+          "explanation": "Matched 3 role skill(s) (62% skill match), 71% academic alignment, and 80% interest fit.",
+          "suggested_next_step": "Prioritize learning CSS and complete a verified project or mock interview.",
+          "source_reference": "O*NET 15-1254.00 & 15-1252.00"
+        },
+        {
+          "role_name": "Data Analyst",
+          "match_percentage": 62.1,
+          "skill_match_score": 45.0,
+          "academic_fit_score": 66.0,
+          "interest_fit_score": 92.5,
+          "matched_skills": ["Python"],
+          "skill_gaps": ["SQL", "Pandas", "Data Visualization", "Statistics", "Excel"],
+          "strengths": ["Matches 1 relevant skill(s): Python", "Aligns closely with stated interests"],
+          "explanation": "Matched 1 role skill(s) (45% skill match), 66% academic alignment, and 93% interest fit.",
+          "suggested_next_step": "Prioritize learning SQL and complete a verified project or mock interview.",
+          "source_reference": "O*NET 15-2051.00 (Data Scientists / Analysts)"
+        }
+      ],
+      "stretch_role": {
+        "role_name": "AI Engineer",
+        "match_percentage": 48.2,
+        "why_stretch": "AI Engineer builds naturally on your existing foundation while expanding into 5 additional core competency area(s).",
+        "missing_skills": ["Machine Learning", "NLP", "LLMs", "REST APIs", "Git"],
+        "what_to_learn_next": ["Machine Learning", "NLP", "LLMs"]
+      },
+      "confidence": 0.9,
+      "provisional": false,
+      "missing_information": [],
+      "advisory_disclaimer": "Career recommendations and readiness scores are advisory decision-support estimates based on current skills, academic metrics, and stated interests; they do not guarantee employment or placement.",
+      "profile_updates": {
+        "claimed_skills_add": [],
+        "verified_skills_add": [],
+        "skill_verification_updates": {},
+        "weak_subjects_suggested": [],
+        "target_role_suggested": null,
+        "risk_level_advisory": null,
+        "resume_score_suggested": null,
+        "interview_score_suggested": null,
+        "learning_priorities": ["CSS", "React", "SQL", "REST APIs"],
+        "notes": ["Top career match computed: Full Stack Developer (68.4%)"]
+      }
+    },
+    "confidence": 0.9,
+    "warnings": [],
+    "error": null
+  }
+}

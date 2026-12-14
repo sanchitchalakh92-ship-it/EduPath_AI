@@ -1,0 +1,1 @@
+-- put 002_name.sql files in this folder

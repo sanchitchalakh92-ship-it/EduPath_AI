@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration — EduPath AI</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to registration form</a>
+  <main id="main-content" class="auth-layout">
+    <section class="auth-card" aria-labelledby="register-heading">
+      <div class="auth-header">
+        <a href="../index.html" class="brand">
+          <span class="brand-mark">EP</span>
+          <span>EduPath AI</span>
+        </a>
+        <button type="button" id="auth-theme-btn" class="icon-btn" aria-label="Toggle light or dark theme"></button>
+      </div>
+
+      <h1 id="register-heading">Create Student Account</h1>
+      <p class="text-sm text-muted">Faculty and Admin accounts are provisioned by the institutional administrator.</p>
+
+      <div id="reg-banner" class="callout callout-danger hidden mb-4" role="alert"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" class="form-control" placeholder="e.g., Priya Nair" required />
+          <div id="reg-name-err" class="form-error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Institutional Email</label>
+          <input id="reg-email" type="email" class="form-control" placeholder="name@edupath.edu" required />
+          <div id="reg-email-err" class="form-error" aria-live="polite"></div>
+        </div>
+
+        <div class="grid grid-2" style="gap:0.75rem;">
+          <div class="form-group">
+            <label class="form-label" for="reg-dept">Department</label>
+            <input id="reg-dept" type="text" class="form-control" value="Computer Science & Engineering" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-sem">Semester</label>
+            <select id="reg-sem" class="form-control">
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6" selected>Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <div class="input-with-action">
+            <input id="reg-password" type="password" class="form-control" placeholder="At least 8 characters, letters & numbers" required />
+            <button type="button" id="toggle-reg-pw" class="input-action-btn" aria-label="Show password" aria-pressed="false"></button>
+          </div>
+          <div id="reg-password-err" class="form-error" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width:100%;">Create Account</button>
+      </form>
+
+      <p class="text-sm text-muted mt-4" style="text-align:center;">
+        Already registered? <a href="login.html">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initTheme, toggleTheme } from "../js/theme.js";
+    import { registerStudent, redirectToRoleHome } from "../js/auth.js";
+    import { isValidEmail, validatePassword, validateRequired } from "../js/validators.js";
+    import { clearNode, icon, showToast } from "../js/utils.js";
+
+    initTheme();
+    const themeBtn = document.getElementById("auth-theme-btn");
+    const syncThemeIcon = () => {
+      clearNode(themeBtn);
+      themeBtn.appendChild(icon(document.documentElement.getAttribute("data-theme") === "dark" ? "sun" : "moon", 18));
+    };
+    syncThemeIcon();
+    themeBtn.addEventListener("click", () => {
+      toggleTheme();
+      syncThemeIcon();
+    });
+
+    const pwInput = document.getElementById("reg-password");
+    const pwToggle = document.getElementById("toggle-reg-pw");
+    pwToggle.appendChild(icon("eye", 16));
+    pwToggle.addEventListener("click", () => {
+      const showing = pwInput.type === "text";
+      pwInput.type = showing ? "password" : "text";
+      pwToggle.setAttribute("aria-pressed", String(!showing));
+    });
+
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const department = document.getElementById("reg-dept").value.trim();
+      const semester = document.getElementById("reg-sem").value;
+      const password = pwInput.value;
+
+      const nameErr = validateRequired(name, "Full name");
+      const emailErr = isValidEmail(email) ? "" : "Enter a valid email address.";
+      const pwErr = validatePassword(password);
+
+      document.getElementById("reg-name-err").textContent = nameErr;
+      document.getElementById("reg-email-err").textContent = emailErr;
+      document.getElementById("reg-password-err").textContent = pwErr;
+
+      if (nameErr || emailErr || pwErr) return;
+
+      const btn = document.getElementById("reg-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+      try {
+        const session = await registerStudent({ name, email, password, department, semester });
+        showToast("Account created! Welcome to EduPath AI.", "success");
+        redirectToRoleHome(session.user.role);
+      } catch (err) {
+        const banner = document.getElementById("reg-banner");
+        banner.textContent = err.message || "Registration failed.";
+        banner.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    });
+  </script>
+</body>
+</html>

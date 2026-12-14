@@ -1,0 +1,82 @@
+{
+  "_mock_notice": "Synthetic mock output for frontend development.",
+  "success_example": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "target_role": "Data Analyst",
+      "total_weeks": 3,
+      "hours_per_week": 10.0,
+      "prioritized_skills": ["Mathematics", "SQL", "Pandas", "Data Visualization", "Statistics"],
+      "skill_dependencies": {
+        "Mathematics": [],
+        "SQL": [],
+        "Pandas": ["Python"],
+        "Data Visualization": ["Pandas"],
+        "Statistics": []
+      },
+      "weekly_roadmap": [
+        {
+          "week": 1,
+          "focus": "Mathematics & SQL",
+          "learning_objectives": ["Build applied proficiency in Mathematics", "Build applied proficiency in SQL"],
+          "topics": [
+            "Functions, derivatives, gradients, and core mathematical reasoning",
+            "Relational tables, SELECT queries, joins, and aggregations"
+          ],
+          "estimated_hours": 11.0,
+          "tasks": [
+            {
+              "task_id": "RES_MATH_01",
+              "title": "OpenStax Precalculus & Calculus Foundations",
+              "skill": "Mathematics",
+              "description": "Functions, derivatives, gradients, and core mathematical reasoning",
+              "resource_title": "OpenStax Precalculus & Calculus Foundations",
+              "resource_url": "https://openstax.org/details/books/calculus-volume-1",
+              "resource_source": "OpenStax (OER)",
+              "free_access": true,
+              "difficulty": "beginner",
+              "estimated_hours": 6.0,
+              "completion_criteria": "Solve 15 practice problems on functions, rates of change, and vectors.",
+              "completed": false
+            },
+            {
+              "task_id": "RES_SQL_01",
+              "title": "PostgreSQL Official Tutorial",
+              "skill": "SQL",
+              "description": "Relational tables, SELECT queries, joins, and aggregations",
+              "resource_title": "PostgreSQL Official Tutorial",
+              "resource_url": "https://www.postgresql.org/docs/current/tutorial.html",
+              "resource_source": "PostgreSQL Global Development Group",
+              "free_access": true,
+              "difficulty": "beginner",
+              "estimated_hours": 5.0,
+              "completion_criteria": "Write 10 SELECT/JOIN/GROUP BY queries on a sample student schema.",
+              "completed": false
+            }
+          ],
+          "checkpoint": "Complete practical check and self-assessment for Mathematics & SQL.",
+          "milestone": "Milestone 1: Demonstrate Mathematics & SQL readiness via exercises or mini-project."
+        }
+      ],
+      "milestones": ["Milestone 1: Demonstrate Mathematics & SQL readiness via exercises or mini-project."],
+      "replan_summary": null,
+      "profile_updates": {
+        "claimed_skills_add": [],
+        "verified_skills_add": [],
+        "skill_verification_updates": {},
+        "weak_subjects_suggested": [],
+        "target_role_suggested": null,
+        "risk_level_advisory": null,
+        "resume_score_suggested": null,
+        "interview_score_suggested": null,
+        "learning_priorities": ["Mathematics", "SQL", "Pandas", "Data Visualization", "Statistics"],
+        "notes": ["Generated 3-week prerequisite-ordered roadmap for Data Analyst."]
+      }
+    },
+    "confidence": 0.86,
+    "warnings": [],
+    "error": null
+  }
+}

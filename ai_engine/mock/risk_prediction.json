@@ -1,0 +1,106 @@
+{
+  "_mock_notice": "Synthetic mock output for frontend development. Not a genuine ML prediction.",
+  "success_example": {
+    "status": "success",
+    "source": "ml",
+    "version": "1.0",
+    "data": {
+      "risk_score": 68.4,
+      "risk_level": "medium",
+      "confidence": 0.84,
+      "reasons": [
+        {
+          "factor": "attendance",
+          "contribution": "high",
+          "direction": "increases_risk",
+          "shap_value": 0.412,
+          "explanation": "Attendance is below the recommended academic target.",
+          "suggested_action": "Discuss an attendance improvement plan and identify scheduling barriers."
+        },
+        {
+          "factor": "study_hours",
+          "contribution": "medium",
+          "direction": "increases_risk",
+          "shap_value": 0.195,
+          "explanation": "Weekly self-study hours are relatively limited.",
+          "suggested_action": "Create a structured, manageable weekly study timetable."
+        }
+      ],
+      "strengths": [
+        "Strong programming marks (76/100)"
+      ],
+      "human_review_required": false,
+      "human_review_reasons": [],
+      "model_version": "random_forest_v1.0.0",
+      "advisory_disclaimer": "Advisory prediction trained on synthetic data. High-risk flags are intended for supportive human review and academic mentoring, never automatic penalty or exclusion.",
+      "profile_updates": {
+        "claimed_skills_add": [],
+        "verified_skills_add": [],
+        "skill_verification_updates": {},
+        "weak_subjects_suggested": ["Mathematics"],
+        "target_role_suggested": null,
+        "risk_level_advisory": "medium",
+        "resume_score_suggested": null,
+        "interview_score_suggested": null,
+        "learning_priorities": [],
+        "notes": ["Advisory risk evaluated (medium, score 68.4/100)."]
+      }
+    },
+    "confidence": 0.84,
+    "warnings": [],
+    "error": null
+  },
+  "fallback_example": {
+    "status": "fallback",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "risk_score": 52.0,
+      "risk_level": "medium",
+      "confidence": 0.6,
+      "reasons": [
+        {
+          "factor": "attendance",
+          "contribution": "medium",
+          "direction": "increases_risk",
+          "shap_value": null,
+          "explanation": "Attendance is below the recommended academic target.",
+          "suggested_action": "Discuss an attendance improvement plan and identify scheduling barriers."
+        }
+      ],
+      "strengths": [],
+      "human_review_required": true,
+      "human_review_reasons": ["Fallback rule-based assessment used."],
+      "model_version": "rule_based_fallback_1.0",
+      "advisory_disclaimer": "Advisory prediction trained on synthetic data.",
+      "profile_updates": {
+        "claimed_skills_add": [],
+        "verified_skills_add": [],
+        "skill_verification_updates": {},
+        "weak_subjects_suggested": [],
+        "target_role_suggested": null,
+        "risk_level_advisory": "medium",
+        "resume_score_suggested": null,
+        "interview_score_suggested": null,
+        "learning_priorities": [],
+        "notes": ["Advisory risk estimated using deterministic fallback rules."]
+      }
+    },
+    "confidence": 0.6,
+    "warnings": ["Trained ML model artifact not found. Deterministic fallback was used."],
+    "error": null
+  },
+  "error_example": {
+    "status": "error",
+    "source": "ml",
+    "version": "1.0",
+    "data": null,
+    "confidence": null,
+    "warnings": [],
+    "error": {
+      "code": "INVALID_INPUT",
+      "message": "academic.attendance_percentage: Input should be less than or equal to 100",
+      "details": null
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "profile": {
+      "id": "STU-2026-104",
+      "name": "Aarav Sharma",
+      "email": "student@edupath.edu",
+      "phone": "+91 98201 44320",
+      "department": "Computer Science & Engineering",
+      "semester": 6,
+      "advisor": "Dr. Meera Nair",
+      "cgpa": 8.42,
+      "studyHoursPerWeek": 16,
+      "careerGoal": "Backend & AI Systems Engineer"
+    },
+    "attendance": [
+      { "courseCode": "CS301", "courseName": "Database Systems", "attended": 34, "total": 38, "percentage": 89 },
+      { "courseCode": "CS302", "courseName": "Operating Systems", "attended": 32, "total": 36, "percentage": 89 },
+      { "courseCode": "CS304", "courseName": "Software Engineering", "attended": 29, "total": 36, "percentage": 81 },
+      { "courseCode": "MA301", "courseName": "Probability & Statistics", "attended": 26, "total": 35, "percentage": 74 }
+    ],
+    "marks": [
+      { "courseCode": "CS301", "courseName": "Database Systems", "internal1": 27, "internal2": 28, "assignment": 18, "maxTotal": 80, "obtained": 73 },
+      { "courseCode": "CS302", "courseName": "Operating Systems", "internal1": 25, "internal2": 27, "assignment": 19, "maxTotal": 80, "obtained": 71 },
+      { "courseCode": "CS304", "courseName": "Software Engineering", "internal1": 24, "internal2": 26, "assignment": 17, "maxTotal": 80, "obtained": 67 },
+      { "courseCode": "MA301", "courseName": "Probability & Statistics", "internal1": 20, "internal2": 22, "assignment": 15, "maxTotal": 80, "obtained": 57 }
+    ],
+    "enrollments": [
+      { "courseCode": "CS301", "title": "Database Systems", "credits": 4, "instructor": "Prof. K. Iyer", "status": "Active" },
+      { "courseCode": "CS302", "title": "Operating Systems", "credits": 4, "instructor": "Dr. Meera Nair", "status": "Active" },
+      { "courseCode": "CS304", "title": "Software Engineering", "credits": 3, "instructor": "Prof. R. Verma", "status": "Active" },
+      { "courseCode": "MA301", "title": "Probability & Statistics", "credits": 3, "instructor": "Dr. S. Bose", "status": "Active" }
+    ],
+    "performanceHistory": [
+      { "term": "Semester 2", "sgpa": 7.9, "attendancePct": 83 },
+      { "term": "Semester 3", "sgpa": 8.1, "attendancePct": 85 },
+      { "term": "Semester 4", "sgpa": 8.3, "attendancePct": 87 },
+      { "term": "Semester 5", "sgpa": 8.5, "attendancePct": 86 },
+      { "term": "Semester 6 (Current)", "sgpa": 8.42, "attendancePct": 83 }
+    ],
+    "auditTrail": [
+      {
+        "timestamp": "2026-12-09T11:20:00Z",
+        "actor": "Dr. Meera Nair (Faculty)",
+        "field": "Internal Marks (CS302)",
+        "summary": "Updated Internal 2 score from 25 to 27 after lab re-evaluation"
+      },
+      {
+        "timestamp": "2026-12-04T15:45:00Z",
+        "actor": "Aarav Sharma (Student)",
+        "field": "Career Goal",
+        "summary": "Updated target career track to Backend & AI Systems Engineer"
+      }
+    ],
+    "facultyOverview": {
+      "kpis": {
+        "totalStudents": 124,
+        "onTrackCount": 88,
+        "needsAttentionCount": 26,
+        "supportRecommendedCount": 10
+      },
+      "riskDistribution": {
+        "labels": ["On Track (Low)", "Needs Attention (Moderate)", "Support Recommended (High)"],
+        "counts": [88, 26, 10]
+      },
+      "heatmap": [
+        { "cohort": "CS301 • Sec A", "avgRisk": 21, "tier": "Low", "attendance": 89 },
+        { "cohort": "CS301 • Sec B", "avgRisk": 34, "tier": "Moderate", "attendance": 81 },
+        { "cohort": "CS302 • Sec A", "avgRisk": 26, "tier": "Low", "attendance": 87 },
+        { "cohort": "CS304 • Sec A", "avgRisk": 42, "tier": "Moderate", "attendance": 79 },
+        { "cohort": "MA301 • Sec A", "avgRisk": 58, "tier": "High", "attendance": 73 },
+        { "cohort": "MA301 • Sec B", "avgRisk": 31, "tier": "Moderate", "attendance": 82 }
+      ],
+      "students": [
+        { "id": "STU-2026-118", "name": "Diya Patel", "course": "MA301", "attendancePct": 68, "avgMarksPct": 61, "riskScore": 72, "riskCategory": "High", "recommendedAction": "Schedule 1:1 advising & math peer tutoring" },
+        { "id": "STU-2026-142", "name": "Kabir Verma", "course": "CS304", "attendancePct": 72, "avgMarksPct": 64, "riskScore": 64, "riskCategory": "High", "recommendedAction": "Check lab submission blockers" },
+        { "id": "STU-2026-109", "name": "Neha Menon", "course": "CS301", "attendancePct": 77, "avgMarksPct": 71, "riskScore": 44, "riskCategory": "Moderate", "recommendedAction": "Share SQL practice worksheet" },
+        { "id": "STU-2026-104", "name": "Aarav Sharma", "course": "CS302", "attendancePct": 86, "avgMarksPct": 84, "riskScore": 28, "riskCategory": "Low", "recommendedAction": "Encourage stretch ML track" },
+        { "id": "STU-2026-155", "name": "Ishaan Rao", "course": "MA301", "attendancePct": 75, "avgMarksPct": 69, "riskScore": 48, "riskCategory": "Moderate", "recommendedAction": "Remind upcoming assignment deadline" }
+      ]
+    },
+    "adminFairness": {
+      "kpis": {
+        "modelVersion": "edupath-risk-gbdt-v2.1",
+        "accuracyPct": 87.4,
+        "macroF1": 0.84,
+        "meanConfidence": 0.85,
+        "parityGapPct": 3.2
+      },
+      "groupComparison": {
+        "groups": ["Urban Cohort", "Rural Cohort", "First-Gen Learners", "Returning Students", "Scholarship Recipients"],
+        "predictedSupportRatePct": [14.2, 16.5, 17.1, 15.0, 14.8],
+        "actualSupportNeedPct": [13.8, 15.9, 16.2, 14.7, 14.5],
+        "falsePositiveRatePct": [4.1, 4.9, 5.2, 4.4, 4.0]
+      },
+      "confidenceDistribution": {
+        "buckets": ["0.90–1.00 (High)", "0.75–0.89 (Good)", "0.60–0.74 (Moderate)", "<0.60 (Low — Review)"],
+        "counts": [54, 48, 16, 6]
+      },
+      "biasAlerts": [
+        {
+          "severity": "Moderate",
+          "group": "First-Gen Learners",
+          "finding": "False-positive flag rate is 1.1% above institutional baseline (5.2% vs 4.1%).",
+          "mitigation": "Human advisor review required before triggering outreach alerts; attendance grace window applied."
+        },
+        {
+          "severity": "Low",
+          "group": "All Cohorts",
+          "finding": "Calibration error remains under 3.5% threshold across all monitored programs.",
+          "mitigation": "Next scheduled quarterly fairness audit on 2027-01-15."
+        }
+      ]
+    }
+  },
+  "confidence": null,
+  "warnings": [],
+  "error": null
+}

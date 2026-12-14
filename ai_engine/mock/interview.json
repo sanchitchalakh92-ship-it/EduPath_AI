@@ -1,0 +1,79 @@
+{
+  "_mock_notice": "Synthetic mock output for frontend development.",
+  "start_example": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "session_id": "INT_A1B2C3D4",
+      "question_id": "TECH_SQL_BEG_01",
+      "category": "technical",
+      "difficulty": "beginner",
+      "focus_skill": "SQL",
+      "question": "What is the difference between INNER JOIN and LEFT JOIN in SQL? Give a brief student-course example.",
+      "rubric_summary": {
+        "clarity": "0-5 (expression clarity)",
+        "structure": "0-5 (logical flow & examples)",
+        "technical_accuracy": "0-5 (concept correctness & depth)"
+      },
+      "source_bank": "curated_interview_bank"
+    },
+    "confidence": 0.9,
+    "warnings": [],
+    "error": null
+  },
+  "evaluate_fallback_example": {
+    "status": "fallback",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "session_id": "INT_A1B2C3D4",
+      "question_id": "TECH_SQL_BEG_01",
+      "category": "technical",
+      "difficulty": "beginner",
+      "focus_skill": "SQL",
+      "criterion_scores": {
+        "clarity": 4.0,
+        "structure": 3.5,
+        "technical_accuracy": 4.3
+      },
+      "overall_score": 78.7,
+      "explanation": "Evaluated using deterministic rubric & concept matching (clarity=4.0/5, structure=3.5/5, technical_accuracy=4.3/5).",
+      "strengths": [
+        "Clear and readable explanation.",
+        "Covered key concept(s): inner join, left join, matching, null."
+      ],
+      "improvement_suggestions": ["Continue practicing at the next difficulty tier."],
+      "model_answer_outline": [
+        "INNER JOIN returns only rows with matching keys in both tables.",
+        "LEFT JOIN returns all rows from the left table and matched rows from the right table, filling unmatched right columns with NULL."
+      ],
+      "follow_up_question": "How would you find students who have zero rows in the enrollments table using a LEFT JOIN?",
+      "next_difficulty": "intermediate",
+      "skill_verification_status": "partially_demonstrated",
+      "improvement_trend": {
+        "previous_sessions_count": 0,
+        "latest_score": 78.7,
+        "delta_from_history_avg": 0.0,
+        "direction": "initial_session",
+        "score_history": [78.7]
+      },
+      "subjective_grading_disclaimer": "Interview rubric scores are formative feedback aids; subjective LLM or keyword grading is not perfectly objective, and a single answer does not definitively prove full professional proficiency.",
+      "profile_updates": {
+        "claimed_skills_add": [],
+        "verified_skills_add": [],
+        "skill_verification_updates": {"SQL": "partially_demonstrated"},
+        "weak_subjects_suggested": [],
+        "target_role_suggested": null,
+        "risk_level_advisory": null,
+        "resume_score_suggested": null,
+        "interview_score_suggested": 78.7,
+        "learning_priorities": [],
+        "notes": ["Interview technical (beginner) scored 78.7/100; skill status for SQL: partially_demonstrated."]
+      }
+    },
+    "confidence": 0.72,
+    "warnings": ["Offline mode active: used deterministic keyword and rubric grading."],
+    "error": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "success",
+  "source": "mock",
+  "version": "1.0",
+  "data": {
+    "hoursPerWeek": 8,
+    "overallProgressPct": 50,
+    "streakWeeks": 4,
+    "badges": [
+      { "title": "4-Week Consistency Streak", "earnedOn": "2026-12-08" },
+      { "title": "SQL Foundations Builder", "earnedOn": "2026-11-24" },
+      { "title": "First Mock Interview Completed", "earnedOn": "2026-12-10" }
+    ],
+    "weeks": [
+      {
+        "weekNumber": 1,
+        "title": "Week 1: Clean Flask API Architecture",
+        "objective": "Structure modular blueprints, input validation, and standardized JSON error envelopes.",
+        "tasks": [
+          { "id": "wk1-t1", "title": "Refactor Flask routes into modular blueprints", "resource": "Flask Official Blueprints Guide", "duration": "90 min", "completed": true },
+          { "id": "wk1-t2", "title": "Implement request schema validation and 400/401 handlers", "resource": "REST API Error Handling Checklist", "duration": "60 min", "completed": true }
+        ]
+      },
+      {
+        "weekNumber": 2,
+        "title": "Week 2: Automated Testing with Pytest",
+        "objective": "Write unit and integration tests covering auth guards and database edge cases.",
+        "tasks": [
+          { "id": "wk2-t1", "title": "Write 8 pytest fixtures for API endpoint assertions", "resource": "Pytest Getting Started Docs", "duration": "120 min", "completed": true },
+          { "id": "wk2-t2", "title": "Add test coverage report for student profile endpoints", "resource": "Coverage.py Quick Reference", "duration": "45 min", "completed": false }
+        ]
+      },
+      {
+        "weekNumber": 3,
+        "title": "Week 3: Containerization & Performance",
+        "objective": "Package the Flask service with Docker and optimize slow SQL queries.",
+        "tasks": [
+          { "id": "wk3-t1", "title": "Create multi-stage Dockerfile for local Flask app", "resource": "Docker Python Official Tutorial", "duration": "90 min", "completed": false },
+          { "id": "wk3-t2", "title": "Index frequently queried student & course columns", "resource": "Use The Index, Luke — SQL Indexing", "duration": "75 min", "completed": false }
+        ]
+      }
+    ]
+  },
+  "confidence": 0.88,
+  "warnings": [],
+  "error": null
+}

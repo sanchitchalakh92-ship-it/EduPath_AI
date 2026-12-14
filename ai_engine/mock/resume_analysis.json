@@ -1,0 +1,71 @@
+{
+  "_mock_notice": "Synthetic mock output for frontend development.",
+  "success_example": {
+    "status": "success",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": {
+      "target_role": "Data Analyst",
+      "matched_skills": ["Python", "SQL", "Pandas"],
+      "missing_skills": ["Data Visualization", "Statistics", "Excel"],
+      "claimed_skills": ["Python", "SQL", "Pandas", "HTML", "JavaScript"],
+      "verified_skills": ["Python"],
+      "skill_match_details": [
+        {"skill": "Python", "matched_term": "Python", "match_type": "exact", "category": "Programming", "confidence": 1.0},
+        {"skill": "SQL", "matched_term": "SQL", "match_type": "exact", "category": "Databases", "confidence": 1.0}
+      ],
+      "resume_score": 68.5,
+      "ats_compatibility_score": 71.0,
+      "sub_scores": {
+        "formatting": 80.0,
+        "keyword_relevance": 68.0,
+        "achievement_quantification": 61.0,
+        "section_completeness": 80.0,
+        "role_skill_coverage": 50.0
+      },
+      "target_role_suitability": "Moderate alignment with Data Analyst; targeted upskilling in missing core tools will strengthen readiness.",
+      "extracted_sections": {
+        "present_sections": ["education", "projects", "skills", "achievements"],
+        "missing_sections": ["experience"],
+        "word_count": 240,
+        "line_count": 28,
+        "quantified_achievements_count": 2,
+        "bullet_count_estimate": 9
+      },
+      "recommendations": [
+        "Build and document hands-on projects demonstrating missing core skills for Data Analyst: Data Visualization, Statistics, Excel.",
+        "Add or clearly label missing resume sections: experience."
+      ],
+      "prompt_injection_detected": false,
+      "disclaimer": "Resume and ATS clarity scores reflect transparent keyword, structure, and semantic coverage heuristics; they do not predict the exact behavior of commercial ATS software. Resume skills are marked as claimed until verified.",
+      "profile_updates": {
+        "claimed_skills_add": ["SQL", "Pandas"],
+        "verified_skills_add": [],
+        "skill_verification_updates": {"SQL": "claimed", "Pandas": "claimed"},
+        "weak_subjects_suggested": [],
+        "target_role_suggested": null,
+        "risk_level_advisory": null,
+        "resume_score_suggested": 68.5,
+        "interview_score_suggested": null,
+        "learning_priorities": [],
+        "notes": ["Resume skills extracted as 'claimed'. Independent verification via interview or assessment is required."]
+      }
+    },
+    "confidence": 0.88,
+    "warnings": [],
+    "error": null
+  },
+  "error_example": {
+    "status": "error",
+    "source": "rule_based",
+    "version": "1.0",
+    "data": null,
+    "confidence": null,
+    "warnings": [],
+    "error": {
+      "code": "UNSUPPORTED_FILE",
+      "message": "Unsupported file type '.exe'. Only PDF and plain text resumes are supported.",
+      "details": null
+    }
+  }
+}
